@@ -3,104 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim Claws · pretend Telegram</title>
+<title>Claim Claws demo</title>
+<meta name="claude:search" content="A local demo of Claim Claws, an OpenClaw plugin for family group chats. Shows the group chat, each person's private chat with the bot, and a live board of who has claimed each job, on a clean white layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0e1621; --panel: #17212b; --line: #243240; --text: #e9eef3; --muted: #8b9bab; --bot: #2b5278; --accent: #5eb5f7; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 19px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
-  header { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
-  header h1 { font-size: 24px; margin: 0; font-weight: 600; }
-  header .sub { color: var(--muted); font-size: 15px; }
-  header .clock { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 24px; background: var(--panel); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); }
-  main { display: grid; grid-template-columns: 1.1fr 1fr 0.95fr; gap: 12px; padding: 12px; min-height: 0; }
-  .col { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .col > h2 { margin: 0; padding: 10px 14px; font-size: 18px; font-weight: 600; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
-  .col > h2 .tag { color: var(--muted); font-weight: 400; font-size: 14px; }
-  .feed { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
-  .msg { max-width: 88%; padding: 6px 10px 5px; border-radius: 12px; background: #182533; white-space: pre-wrap; word-wrap: break-word; animation: pop .25s ease-out; }
-  .msg .who { font-size: 15px; font-weight: 600; margin-bottom: 1px; }
-  .msg .at { font-size: 13px; color: var(--muted); float: right; margin: 4px 0 0 10px; }
-  .msg.bot { background: var(--bot); align-self: flex-start; border: 1px solid #3a6a96; }
-  .msg.bot .who { color: #9fd3ff; }
-  @keyframes pop { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .dms { display: grid; grid-template-rows: repeat(5, 1fr); gap: 0; flex: 1; min-height: 0; }
-  .dm { display: flex; flex-direction: column; min-height: 0; border-bottom: 1px solid var(--line); }
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9; --card: #ffffff; --ink: #0d1117; --soft: #4b5563; --muted: #8a94a3; --line: #e7eaee;
+    --brand: #ff4b3e; --brand-2: #ff7a45; --brand-bg: #fff2ef; --brand-line: #ffd6cf;
+    --open: #e5484d; --open-bg: #fff0f0; --mine: #d9890a; --mine-bg: #fff7e6; --done: #1f9d55; --done-bg: #eafaf1;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -6px rgba(16, 24, 40, .08);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: grid; grid-template-rows: auto 1fr; -webkit-font-smoothing: antialiased; }
+  header { display: flex; align-items: center; gap: 18px; padding: 16px 28px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .logo svg { width: 40px; height: 40px; flex: none; }
+  .crumb { color: var(--muted); font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .crumb b { color: var(--ink); font-weight: 600; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--done); background: var(--done-bg); border-radius: 99px; padding: 4px 10px; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--done); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .clock { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+  .clock small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .clock b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .95fr) minmax(0, .98fr); gap: 20px; padding: 20px 28px 28px; min-height: 0; }
+  .col { display: flex; flex-direction: column; min-height: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .col > h2 { margin: 0; padding: 16px 20px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  .col > h2 .tag { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: auto; }
+  .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--bg); color: var(--soft); flex: none; }
+  .ico svg { width: 17px; height: 17px; }
+  .feed { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; scrollbar-width: none; }
+  .row { display: flex; gap: 10px; align-items: flex-end; animation: pop .35s cubic-bezier(.2, .9, .3, 1.2); }
+  .av { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; }
+  .av.bot { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+  .av.bot svg { width: 22px; height: 22px; }
+  .msg { max-width: 86%; padding: 9px 14px 8px; border-radius: 16px 16px 16px 5px; background: #f1f3f6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg .who { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .msg .at { font-size: 11.5px; color: var(--muted); float: right; margin: 6px 0 0 12px; font-variant-numeric: tabular-nums; }
+  .row.bot .msg { background: var(--brand-bg); border: 1px solid var(--brand-line); }
+  .row.bot .msg .who { color: var(--brand); }
+  @keyframes pop { from { transform: translateY(10px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+  .dms { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .dm { flex: 1; display: flex; flex-direction: column; min-height: 0; border-bottom: 1px solid var(--line); transition: background .6s; }
   .dm:last-child { border-bottom: 0; }
-  .dm .name { padding: 5px 12px; font-size: 15px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
-  .dm .name .dot { width: 9px; height: 9px; border-radius: 50%; }
-  .dm .feed { padding: 2px 12px 6px; gap: 4px; }
-  .dm .msg { font-size: 16px; }
-  .dm .empty { color: var(--muted); font-size: 14px; font-style: italic; }
-  .board { flex: 1; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 7px; }
-  .task { border-radius: 10px; padding: 8px 10px; background: #1d2b38; border-left: 4px solid var(--muted); transition: all .4s; }
-  .task.open { border-left-color: #ff6b6b; }
-  .task.mine { border-left-color: #ffc857; }
-  .task.done { border-left-color: #4cd07d; opacity: .8; }
-  .task .t { font-weight: 600; }
-  .task .s { font-size: 15px; color: var(--muted); margin-top: 2px; }
-  .counts { display: flex; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 18px; }
-  .counts span { flex: 1; text-align: center; background: #1d2b38; border-radius: 8px; padding: 6px 0; }
-  footer { min-height: 72px; display: flex; align-items: center; justify-content: center; padding: 8px 24px; border-top: 1px solid var(--line); }
-  #caption { font-size: 30px; font-weight: 500; text-align: center; max-width: 1400px; transition: opacity .3s; }
-  .flash { animation: flash 1.2s ease-out; }
-  @keyframes flash { 0% { box-shadow: 0 0 0 3px #5eb5f7; } 100% { box-shadow: 0 0 0 0 transparent; } }
-  form.say { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
-  form.say select, form.say input, form.say button { background: #0e1621; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
-  form.say input { flex: 1; }
+  .dm .name { padding: 10px 18px 2px; font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .dm .name .av { width: 24px; height: 24px; font-size: 11px; }
+  .dm .name .lock { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 12px; }
+  .dm .feed { padding: 6px 18px 10px; gap: 6px; }
+  .dm .msg { font-size: 14.5px; max-width: 100%; }
+  .dm .row .av { display: none; }
+  .dm .empty { color: var(--muted); font-size: 13px; }
+  .dm.flash { background: var(--brand-bg); }
+  .progress { padding: 16px 20px 6px; }
+  .bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--bg); gap: 3px; }
+  .bar i { display: block; transition: flex-grow .6s ease; }
+  .legend { display: flex; gap: 16px; margin-top: 10px; font-size: 13.5px; color: var(--soft); font-weight: 500; flex-wrap: wrap; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .board { flex: 1; overflow-y: auto; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+  .task { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; animation: pop .35s ease-out; }
+  .task .n { grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .task .t { font-weight: 600; font-size: 16px; }
+  .task .s { font-size: 13.5px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+  .pill { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 9px; }
+  .task.open .n, .task.open .pill { background: var(--open-bg); color: var(--open); }
+  .task.mine .n, .task.mine .pill { background: var(--mine-bg); color: var(--mine); }
+  .task.done .n, .task.done .pill { background: var(--done-bg); color: var(--done); }
+  .task.open { border-color: #ffd5d6; }
+  .task.done .t { color: var(--soft); }
+  .empty-board { color: var(--muted); font-size: 14px; text-align: center; padding: 40px 10px; }
+  #caption { position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 0); width: max-content; max-width: min(1240px, 90vw); padding: 16px 30px; border-radius: 18px; background: rgba(13, 17, 23, .92); color: #fff; font-size: 28px; font-weight: 600; letter-spacing: -.01em; text-align: center; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .35); transition: opacity .35s, transform .35s; }
+  #caption:empty { opacity: 0; transform: translate(-50%, 12px); }
+  form.say { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  form.say select, form.say input, form.say button { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 16px; min-height: 44px; }
+  form.say input { flex: 1; background: #fff; }
+  form.say button { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; padding: 0 18px; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   body.video form.say { display: none; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } .col { min-height: 420px; } html, body { height: auto; } header { flex-wrap: wrap; padding: 14px 16px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1 id="title">Group</h1>
-    <div class="sub">A pretend Telegram on this computer. OpenClaw connects to it through its real Telegram channel.</div>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4b3e"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><g transform="translate(.5 1.2)" fill="#fff"><path d="M10.5 31.5c-2.6-2.8-2.4-7.6.6-11.4 2.6-3.3 6.6-5.3 10.6-5.7-2.4 1.8-4 4.4-4.2 7.1 2.8-1.7 6.2-2.4 9.6-1.9 1.3.2 2.5.6 3.6 1.2-1.6 4.4-5.3 8.4-10 10.4-3.8 1.6-7.7 1.6-10.2.3Z"/><path d="M19.6 13.6c.6-3.6 3.4-6.8 7.2-7.9 1.4-.4 2.8-.5 4.2-.3-.4 3.3-2.6 6.3-5.8 7.6-1.8.7-3.7.9-5.6.6Z"/></g></svg>
+    Claim Claws
   </div>
-  <div class="clock" id="clock">…</div>
+  <div class="crumb">/ <b id="title">Group</b></div>
+  <span class="live"><i></i> Live on OpenClaw</span>
+  <div class="clock"><small>Time in the chat</small><b id="clock">…</b></div>
 </header>
 <main>
   <section class="col">
-    <h2>👨‍👩‍👧‍👦 <span id="gtitle">Group</span> <span class="tag" id="members"></span></h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span id="gtitle">Group</span> <span class="tag" id="members"></span></h2>
     <div class="feed" id="group"></div>
     <form class="say" id="sayform">
-      <select id="who"></select>
-      <select id="where"><option value="group">in the group</option><option value="dm">to Claim Claws privately</option></select>
-      <input id="text" placeholder="Write a message…" autocomplete="off">
+      <select id="who" aria-label="Who is writing"></select>
+      <select id="where" aria-label="Where"><option value="group">in the group</option><option value="dm">privately</option></select>
+      <input id="text" placeholder="Write a message…" autocomplete="off" aria-label="Message">
       <button>Send</button>
     </form>
   </section>
   <section class="col">
-    <h2>🔒 Private chats with Claim Claws 🦞 <span class="tag">each person only sees their own</span></h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Private chats <span class="tag">each person sees only their own</span></h2>
     <div class="dms" id="dms"></div>
   </section>
   <section class="col">
-    <h2>📋 Who has dibs <span class="tag">kept by the Claim Claws plugin</span></h2>
+    <h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Who has dibs <span class="tag">kept by the plugin, not the model</span></h2>
+    <div class="progress"><div class="bar" id="bar"></div><div class="legend" id="counts"></div></div>
     <div class="board" id="board"></div>
-    <div class="counts" id="counts"></div>
   </section>
 </main>
-<footer><div id="caption"></div></footer>
+<div id="caption"></div>
 <script>
+{
 const $ = (id) => document.getElementById(id);
 if (new URLSearchParams(location.search).has('video')) document.body.classList.add('video');
 let house; let offset = 0;
-const colour = (id) => house.people.find((p) => p.id === id)?.colour ?? '#9fd3ff';
-const nameOf = (id) => (id === 'dibs' ? 'Claim Claws 🦞' : house.people.find((p) => p.id === id)?.name ?? id);
+const CLAW = '<svg viewBox="0 0 40 40"><g transform="translate(.5 1.2)" fill="#fff"><path d="M10.5 31.5c-2.6-2.8-2.4-7.6.6-11.4 2.6-3.3 6.6-5.3 10.6-5.7-2.4 1.8-4 4.4-4.2 7.1 2.8-1.7 6.2-2.4 9.6-1.9 1.3.2 2.5.6 3.6 1.2-1.6 4.4-5.3 8.4-10 10.4-3.8 1.6-7.7 1.6-10.2.3Z"/><path d="M19.6 13.6c.6-3.6 3.4-6.8 7.2-7.9 1.4-.4 2.8-.5 4.2-.3-.4 3.3-2.6 6.3-5.8 7.6-1.8.7-3.7.9-5.6.6Z"/></g></svg>';
+const person = (id) => house.people.find((p) => p.id === id);
+const colour = (id) => person(id)?.colour ?? '#8a94a3';
+const nameOf = (id) => (id === 'dibs' ? 'Claim Claws' : person(id)?.name ?? id);
 const fmt = (ms) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(ms);
 const hm = (ms) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(ms);
 
+function avatar(id) {
+  const a = document.createElement('div');
+  if (id === 'dibs') { a.className = 'av bot'; a.innerHTML = CLAW; }
+  else { a.className = 'av'; a.style.background = colour(id); a.textContent = nameOf(id)[0]; }
+  return a;
+}
+
 function bubble(m, small) {
-  const d = document.createElement('div');
-  d.className = `msg${m.from === 'dibs' ? ' bot' : ''}`;
-  d.dataset.n = m.n;
+  const row = document.createElement('div');
+  row.className = `row${m.from === 'dibs' ? ' bot' : ''}`;
+  row.dataset.n = m.n;
+  const d = document.createElement('div'); d.className = 'msg';
   const who = document.createElement('div'); who.className = 'who'; who.textContent = nameOf(m.from);
   if (m.from !== 'dibs') who.style.color = colour(m.from);
   const at = document.createElement('span'); at.className = 'at'; at.textContent = hm(m.at);
   const body = document.createElement('span'); body.className = 'body'; body.textContent = m.text;
   if (!small || m.from === 'dibs') d.append(who);
   d.append(body, at);
-  return d;
+  row.append(avatar(m.from), d);
+  return row;
 }
 
 function add(m) {
@@ -117,42 +168,46 @@ function add(m) {
     const f = document.querySelector(`#dm-${p.id} .feed`);
     f.querySelector('.empty')?.remove();
     f.append(bubble(m, true)); f.scrollTop = f.scrollHeight;
-    const box = $(`dm-${p.id}`); box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+    const box = $(`dm-${p.id}`); box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 1400);
   }
   setTimeout(board, 600);
 }
 
+let lastBoard = '';
 async function board() {
   const s = await (await fetch('/api/board')).json();
+  const key = JSON.stringify(s.tasks ?? []);
+  if (key === lastBoard) return; lastBoard = key;
   const el = $('board'); el.innerHTML = '';
   const order = { open: 0, mine: 1, done: 2 };
   for (const t of [...(s.tasks ?? [])].sort((a, b) => order[a.state] - order[b.state] || a.n - b.n)) {
     const d = document.createElement('div'); d.className = `task ${t.state}`;
-    const icon = { open: '❗', mine: '🙋', done: '✅' }[t.state];
-    const who = t.state === 'done' ? `done by ${nameOf(t.doneBy)}${t.detail ? ` · ${t.detail}` : ''}` : t.state === 'mine' ? `${nameOf(t.owner)} has dibs` : `nobody has dibs${t.asked?.length ? ` · asked ${t.asked.map((a) => nameOf(a.who)).join(', ')}` : ''}${t.maybe?.length ? ` · maybe ${t.maybe.map(nameOf).join(', ')}` : ''}`;
-    const due = t.due ? ` · by ${fmt(t.due)}` : '';
-    d.innerHTML = `<div class="t"></div><div class="s"></div>`;
-    d.querySelector('.t').textContent = `${icon} #${t.n} ${t.title}`;
-    d.querySelector('.s').textContent = `${who}${t.state !== 'done' ? due : ''}`;
+    d.innerHTML = '<div class="n"></div><div class="t"></div><div class="s"><span class="pill"></span><span class="who"></span></div>';
+    d.querySelector('.n').textContent = `#${t.n}`;
+    d.querySelector('.t').textContent = t.title;
+    d.querySelector('.pill').textContent = t.state === 'done' ? `Done · ${nameOf(t.doneBy)}` : t.state === 'mine' ? `${nameOf(t.owner)} has dibs` : 'Nobody has dibs';
+    const extra = t.state === 'done' ? (t.detail ?? '') : [t.asked?.length ? `asked ${t.asked.map((a) => nameOf(a.who)).join(', ')}` : '', t.maybe?.length ? `maybe ${t.maybe.map(nameOf).join(', ')}` : '', t.due ? `due ${fmt(t.due)}` : ''].filter(Boolean).join(' · ');
+    d.querySelector('.who').textContent = extra;
     el.append(d);
   }
-  if (!s.tasks?.length) el.innerHTML = '<div class="s" style="color:var(--muted)">Nothing yet. Claim Claws adds a job when someone in the group mentions one.</div>';
-  const c = s.counts ?? {};
-  $('counts').innerHTML = `<span>✅ ${c.done ?? 0} done</span><span>🙋 ${c.mine ?? 0} has dibs</span><span>❗ ${c.open ?? 0} nobody</span>`;
+  if (!s.tasks?.length) el.innerHTML = '<div class="empty-board">Nothing yet. Jobs appear here as soon as someone in the group mentions one.</div>';
+  const c = s.counts ?? {}; const total = (c.done ?? 0) + (c.mine ?? 0) + (c.open ?? 0);
+  $('bar').innerHTML = total ? [['done', c.done], ['mine', c.mine], ['open', c.open]].map(([k, v]) => `<i style="flex-grow:${Number(v ?? 0)};background:var(--${k})"></i>`).join('') : '';
+  $('counts').innerHTML = [['done', 'done', c.done], ['mine', 'claimed', c.mine], ['open', 'nobody has it', c.open]].map(([k, l, v]) => `<span><i class="dot" style="background:var(--${k})"></i><b>${Number(v ?? 0)}</b> ${l}</span>`).join('');
 }
 
-function tick() { $('clock').textContent = `🕰 ${fmt(Date.now() + offset)}`; }
+function tick() { $('clock').textContent = fmt(Date.now() + offset); }
 
 (async () => {
   house = await (await fetch('/api/house')).json();
   offset = house.now - Date.now();
   $('title').textContent = house.group.title; $('gtitle').textContent = house.group.title;
-  $('members').textContent = `${house.people.map((p) => p.name).join(', ')} and Claim Claws`;
+  $('members').textContent = `${house.people.length} people + Claim Claws`;
   for (const p of house.people) {
     const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; $('who').append(o);
     const d = document.createElement('div'); d.className = 'dm'; d.id = `dm-${p.id}`;
-    d.innerHTML = `<div class="name"><span class="dot"></span><span></span></div><div class="feed"><div class="empty">no private messages</div></div>`;
-    d.querySelector('.dot').style.background = p.colour; d.querySelector('.name span:last-child').textContent = `${p.name} ↔ Claim Claws`;
+    d.innerHTML = '<div class="name"><span class="nm"></span><span class="lock">private</span></div><div class="feed"><div class="empty">No messages</div></div>';
+    d.querySelector('.name').prepend(avatar(p.id)); d.querySelector('.nm').textContent = p.name;
     $('dms').append(d);
   }
   const { log } = await (await fetch('/api/log')).json();
@@ -167,6 +222,7 @@ function tick() { $('clock').textContent = `🕰 ${fmt(Date.now() + offset)}`; }
     await fetch('/api/say', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ from: $('who').value, where: $('where').value, text }) });
   };
 })();
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claim Claws launch film</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0d1117; --soft: #4b5563; --muted: #8a94a3; --line: #e7eaee; --bg: #f6f7f9;
+    --brand: #ff4b3e; --brand-2: #ff7a45; --brand-bg: #fff2ef; --brand-line: #ffd6cf;
+    --open: #e5484d; --open-bg: #fff0f0; --mine: #d9890a; --mine-bg: #fff7e6; --done: #1f9d55; --done-bg: #eafaf1; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+  .bgdots { position: absolute; inset: -40px; background-image: radial-gradient(#e6e8ec 1.6px, transparent 1.6px); background-size: 34px 34px; }
+  .glow { position: absolute; width: 1200px; height: 1200px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 98, 64, .16), rgba(255, 98, 64, 0)); }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .h1 { font-size: 132px; font-weight: 850; letter-spacing: -.055em; line-height: .98; text-align: center; }
+  .h2 { font-size: 84px; font-weight: 800; letter-spacing: -.045em; line-height: 1.02; text-align: center; }
+  .lede { font-size: 34px; color: var(--soft); font-weight: 500; letter-spacing: -.015em; text-align: center; }
+  .grad { background: linear-gradient(100deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* chat bubbles */
+  .row { display: flex; gap: 14px; align-items: flex-end; }
+  .av { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 20px; }
+  .av.bot { background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+  .av svg { width: 30px; height: 30px; }
+  .msg { padding: 13px 20px 12px; border-radius: 22px 22px 22px 7px; background: #f1f3f6; font-size: 26px; line-height: 1.35; max-width: 820px; }
+  .msg .who { font-size: 18px; font-weight: 700; margin-bottom: 3px; }
+  .row.bot .msg { background: var(--brand-bg); border: 1.5px solid var(--brand-line); }
+  .row.bot .who { color: var(--brand); }
+  .big .row { width: 1000px; } .big .msg { font-size: 46px; padding: 20px 30px 18px; border-radius: 32px 32px 32px 10px; max-width: none; } .big .who { font-size: 24px !important; } .big .av { width: 72px; height: 72px; font-size: 30px; }
+  .pc .msg { font-size: 31px; max-width: none; } .pc .who { font-size: 20px !important; } .pc .av { width: 56px; height: 56px; font-size: 24px; }
+  .tdot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #8a94a3; margin: 0 5px; }
+  #caps { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 50; padding: 12px 26px; border-radius: 16px; background: rgba(13,17,23,.88); color: #fff; font-size: 34px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 2px 4px rgba(16,24,40,.04), 0 30px 60px -20px rgba(16,24,40,.18); }
+  .stamp { position: absolute; font-weight: 800; font-size: 30px; padding: 10px 18px; border-radius: 14px; color: var(--open); background: var(--open-bg); border: 2px solid #ffc9cb; letter-spacing: -.01em; white-space: nowrap; }
+  /* app recreation */
+  .app { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: var(--bg); border-radius: 26px; overflow: hidden; box-shadow: 0 50px 120px -30px rgba(16,24,40,.35), 0 0 0 1px rgba(16,24,40,.06); transform-origin: 0 0; font-size: 17px; }
+  .app header { height: 76px; display: flex; align-items: center; gap: 18px; padding: 0 28px; background: #fff; border-bottom: 1px solid var(--line); }
+  .app .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .app .logo .mark { width: 40px; height: 40px; border-radius: 11px; }
+  .app .crumb { color: var(--muted); font-size: 16px; } .app .crumb b { color: var(--ink); font-weight: 600; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--done); background: var(--done-bg); border-radius: 99px; padding: 4px 10px; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--done); }
+  .app .clock { margin-left: auto; text-align: right; line-height: 1.1; }
+  .app .clock small { display: block; font-size: 12px; color: var(--muted); }
+  .app .clock b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .app main { position: absolute; top: 76px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1.12fr .95fr .98fr; gap: 20px; padding: 20px 28px 28px; }
+  .col { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px -6px rgba(16,24,40,.08); overflow: hidden; display: flex; flex-direction: column; }
+  .col h3 { margin: 0; padding: 16px 20px; font-size: 17px; font-weight: 700; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+  .col h3 .tag { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 13px; }
+  .feed { flex: 1; padding: 16px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; overflow: hidden; }
+  .app .row { gap: 10px; } .app .av { width: 34px; height: 34px; font-size: 14px; } .app .av svg { width: 22px; height: 22px; }
+  .app .msg { font-size: 17px; padding: 9px 14px 8px; border-radius: 16px 16px 16px 5px; max-width: 86%; }
+  .app .msg .who { font-size: 13px; }
+  .app .msg .at { font-size: 11.5px; color: var(--muted); float: right; margin: 6px 0 0 12px; }
+  .dm { flex: 1; border-bottom: 1px solid var(--line); padding: 10px 18px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+  .dm:last-child { border-bottom: 0; }
+  .dm .name { font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .dm .name .av { width: 24px; height: 24px; font-size: 11px; }
+  .dm .name span:last-child { margin-left: auto; color: var(--muted); font-weight: 500; font-size: 12px; }
+  .dm .msg { font-size: 14.5px; max-width: 100%; }
+  .dm .empty { color: var(--muted); font-size: 13px; }
+  .progress { padding: 16px 20px 6px; }
+  .bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--bg); gap: 3px; }
+  .bar i { display: block; }
+  .legend { display: flex; gap: 16px; margin-top: 10px; font-size: 13.5px; color: var(--soft); font-weight: 500; }
+  .legend b { color: var(--ink); } .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .board { padding: 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .task { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fff; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
+  .task .n { grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .task .t { font-weight: 600; font-size: 16px; }
+  .task .s { font-size: 13.5px; color: var(--soft); display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+  .pill { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 9px; }
+  .task.open .n, .task.open .pill { background: var(--open-bg); color: var(--open); }
+  .task.mine .n, .task.mine .pill { background: var(--mine-bg); color: var(--mine); }
+  .task.done .n, .task.done .pill { background: var(--done-bg); color: var(--done); }
+  .pane { position: absolute; overflow: hidden; display: flex; flex-direction: column; border-radius: 26px; }
+  .paneHead { display: flex; align-items: center; gap: 14px; padding: 20px 26px; border-bottom: 1px solid var(--line); }
+  .paneHead b { display: block; font-size: 22px; font-weight: 750; letter-spacing: -.015em; }
+  .paneHead small { display: block; font-size: 15px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .ico2 { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #f1f3f6; color: var(--soft); }
+  .sfeed { flex: 1; padding: 22px 26px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; overflow: hidden; }
+  .sfeed .msg { font-size: 22px; max-width: 88%; padding: 11px 18px 10px; }
+  .sfeed .msg .who { font-size: 15px; }
+  .sfeed .av { width: 40px; height: 40px; font-size: 17px; } .sfeed .av svg { width: 26px; height: 26px; }
+  .sfeed .at { font-size: 13px; color: var(--muted); float: right; margin: 8px 0 0 14px; }
+  #dmfeed .msg { font-size: 19px; max-width: 100%; }
+  .stask { border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; background: #fff; }
+  .stask .n { grid-row: span 2; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 17px; }
+  .stask .t { font-weight: 650; font-size: 21px; letter-spacing: -.01em; }
+  .stask .s { font-size: 16px; color: var(--soft); display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .stask .pill { font-size: 14px; padding: 3px 11px; }
+  .stask.open .n, .stask.open .pill { background: var(--open-bg); color: var(--open); }
+  .stask.mine .n, .stask.mine .pill { background: var(--mine-bg); color: var(--mine); }
+  .stask.done .n, .stask.done .pill { background: var(--done-bg); color: var(--done); }
+  .stask.open { border-color: #ffd5d6; }
+  .feat { position: absolute; left: 0; top: 0; }
+  .feat .k { display: inline-block; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(100deg, var(--brand), var(--brand-2)); border-radius: 99px; padding: 5px 14px; }
+  .feat b { display: block; font-size: 60px; font-weight: 850; letter-spacing: -.045em; line-height: 1.05; margin-top: 10px; white-space: nowrap; }
+  .callout { position: absolute; padding: 22px 30px; border-radius: 22px; background: rgba(13,17,23,.94); color: #fff; box-shadow: 0 30px 60px -15px rgba(0,0,0,.35); }
+  .callout b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -.035em; }
+  .callout span { display: block; font-size: 22px; color: #c9ced6; margin-top: 4px; font-weight: 500; }
+  .callout .k { display: inline-block; font-size: 15px; font-weight: 700; color: #fff; background: linear-gradient(100deg, var(--brand), var(--brand-2)); border-radius: 99px; padding: 4px 12px; margin-bottom: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font-size: 24px; font-weight: 600; box-shadow: 0 10px 30px -12px rgba(16,24,40,.18); }
+  .chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+  .barrow { display: grid; grid-template-columns: 420px 1fr 160px; align-items: center; gap: 28px; font-size: 30px; font-weight: 600; }
+  .track { height: 56px; border-radius: 16px; background: #f1f3f6; overflow: hidden; }
+  .fill { height: 100%; border-radius: 16px; }
+  .num { font-size: 56px; font-weight: 850; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .browser { position: absolute; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 50px 120px -30px rgba(16,24,40,.4), 0 0 0 1px rgba(16,24,40,.08); }
+  .browser .top { height: 44px; background: #f3f4f6; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .browser .top i { width: 12px; height: 12px; border-radius: 50%; background: #d9dce1; }
+  .badge { position: absolute; display: inline-flex; gap: 10px; align-items: center; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 22px; font-weight: 600; }
+  .badge i { width: 10px; height: 10px; border-radius: 50%; background: #ff5a4a; }
+</style>
+</head>
+<body>
+
+<!-- 1. Hook -->
+<section class="scene" id="s1">
+  <div class="bgdots"></div>
+  <div id="hookChat" class="big" style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px"></div>
+  <div class="center"><div class="h1" id="hookLine" style="opacity:0;font-size:170px">Nobody.</div><div class="lede" id="hookSub" style="opacity:0;margin-top:26px;font-size:44px;color:var(--ink);font-weight:600">Everyone thought someone else was.</div></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="scene" id="s2">
+  <div class="bgdots"></div>
+  <div style="position:absolute;top:120px;left:0;right:0" class="h2" id="probTitle">Group chats lose jobs<br>in the same three ways.</div>
+  <div id="probCards"></div>
+</section>
+
+<!-- 3. Reveal -->
+<section class="scene" id="s3">
+  <div id="wipe" style="position:absolute;inset:0;background:linear-gradient(120deg,#ff4b3e,#ff7a45)"></div>
+  <div class="center" id="revealBox">
+    <div id="bigMark" style="width:200px;height:200px;border-radius:56px;background:#fff;display:grid;place-items:center;box-shadow:0 40px 90px -20px rgba(120,20,0,.45)"></div>
+    <div id="word" style="margin-top:44px;font-size:150px;font-weight:900;letter-spacing:-.06em;color:#fff;line-height:1">Claim Claws</div>
+    <div id="tag" style="margin-top:22px;font-size:42px;font-weight:600;color:rgba(255,255,255,.92);letter-spacing:-.02em">Every job in the group chat gets exactly one owner.</div>
+  </div>
+</section>
+
+<!-- 4. Product -->
+<section class="scene" id="s4">
+  <div class="bgdots"></div><div class="glow" style="left:900px;top:-500px"></div>
+  <div id="stage" style="position:absolute;inset:0;transform-origin:50% 55%">
+    <div id="feat" style="position:absolute;left:140px;top:52px;height:110px;width:1100px"></div>
+    <div id="clockPill" style="position:absolute;right:140px;top:70px;display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -12px rgba(16,24,40,.18)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff4b3e" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div style="line-height:1.1"><div style="font-size:14px;color:var(--muted);font-weight:600">Time in the chat</div><div id="sclock" style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums"></div></div>
+    </div>
+    <div class="card pane" id="chatPane" style="left:140px;top:200px;width:900px;height:745px">
+      <div class="paneHead"><div class="av bot" id="chatAv" style="width:44px;height:44px"></div><div><b>Christmas at Nani's 🎄</b><small>Telegram group · Priya, Arjun, Meera, Dev, Kabir + Claim Claws</small></div></div>
+      <div class="sfeed" id="sfeed"></div>
+    </div>
+    <div class="card pane" id="boardPane" style="left:1090px;top:200px;width:690px;height:495px">
+      <div class="paneHead"><span class="ico2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><b>Who has dibs</b><small>Kept by the plugin, not the model</small></div></div>
+      <div style="padding:20px 26px 6px"><div class="bar" id="sbar" style="height:12px"></div><div class="legend" id="slegend" style="font-size:17px"></div></div>
+      <div id="sboard" style="padding:12px 26px;display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+    <div class="card pane" id="dmPane" style="left:1090px;top:715px;width:690px;height:230px">
+      <div class="paneHead" style="padding:16px 24px"><div class="av" style="background:#ef6c00;width:40px;height:40px;font-size:18px">D</div><div><b>Dev ↔ Claim Claws</b><small>Private chat · only Dev sees this</small></div><svg style="margin-left:auto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a94a3" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div class="sfeed" id="dmfeed" style="padding:14px 24px"></div>
+    </div>
+  </div>
+  <div id="realnote" style="position:absolute;right:140px;top:170px;font-size:17px;color:var(--muted);font-weight:500">Bot messages are word for word from a real run</div>
+</section>
+
+<!-- 5. Real run -->
+<section class="scene" id="s5">
+  <div class="bgdots"></div><div class="glow" style="left:-200px;top:200px"></div>
+  <div class="browser" id="brow" style="left:200px;top:150px;width:1520px;height:750px">
+    <div class="top"><i></i><i></i><i></i><span style="margin-left:14px;font-size:15px;color:var(--muted)">127.0.0.1:18960 · pretend Telegram ↔ OpenClaw gateway ↔ Gemini</span></div>
+    <img id="real" style="display:block;width:1520px;height:855px" alt="">
+  </div>
+  <div class="badge" id="realBadge" style="left:200px;top:64px"><i></i>Real run, not a mock-up · 6× speed</div>
+</section>
+
+<!-- 6. Under the hood -->
+<section class="scene" id="s6">
+  <div class="bgdots"></div>
+  <div style="position:absolute;top:130px;left:0;right:0" class="h2" id="hoodTitle">The model reads the chat.<br><span class="grad">The code keeps the promises.</span></div>
+  <div id="chips" style="position:absolute;top:470px;left:160px;right:160px;display:flex;flex-wrap:wrap;gap:22px;justify-content:center"></div>
+</section>
+
+<!-- 7. Numbers -->
+<section class="scene" id="s7">
+  <div class="bgdots"></div>
+  <div style="position:absolute;top:120px;left:0;right:0" class="h2" id="numTitle">Jobs nobody had taken.<br>Who noticed?</div>
+  <div id="stats" style="position:absolute;top:430px;left:200px;right:200px;display:grid;grid-template-columns:1fr 1fr;gap:40px"></div>
+  <div id="numNote" style="position:absolute;bottom:110px;left:0;right:0;text-align:center;font-size:22px;color:var(--muted)">24 made-up holiday group chats · the same free Gemini model for both · full method on GitHub</div>
+</section>
+
+<!-- 8. CTA -->
+<section class="scene" id="s8">
+  <div class="bgdots"></div><div class="glow" style="left:360px;top:-120px"></div>
+  <div class="center">
+    <div id="ctaMark" style="width:150px;height:150px;border-radius:42px;background:linear-gradient(135deg,#ff4b3e,#ff7a45);display:grid;place-items:center;box-shadow:0 40px 80px -20px rgba(255,75,62,.55)"></div>
+    <div id="ctaWord" class="h1" style="margin-top:40px">Claim Claws</div>
+    <div id="ctaSub" class="lede" style="margin-top:18px;font-size:40px;color:var(--ink);font-weight:650">Every job, one owner.</div>
+    <div id="ctaUrl" style="margin-top:46px;font-size:34px;font-weight:700;padding:18px 34px;border-radius:20px;background:var(--ink);color:#fff;letter-spacing:-.01em">github.com/SinghRohaan/ClaimClaws</div>
+    <div id="ctaAsk" style="margin-top:34px;font-size:26px;color:var(--soft);font-weight:600">An OpenClaw plugin · free and open source · family chat needs this? Leave a ❤️</div>
+  </div>
+</section>
+
+<script>
+{
+// ---------- data ----------
+const CLAW = (fill) => `<svg viewBox="0 0 40 40" width="100%" height="100%"><g transform="translate(.5 1.2)" fill="${fill}"><path d="M10.5 31.5c-2.6-2.8-2.4-7.6.6-11.4 2.6-3.3 6.6-5.3 10.6-5.7-2.4 1.8-4 4.4-4.2 7.1 2.8-1.7 6.2-2.4 9.6-1.9 1.3.2 2.5.6 3.6 1.2-1.6 4.4-5.3 8.4-10 10.4-3.8 1.6-7.7 1.6-10.2.3Z"/><path d="M19.6 13.6c.6-3.6 3.4-6.8 7.2-7.9 1.4-.4 2.8-.5 4.2-.3-.4 3.3-2.6 6.3-5.8 7.6-1.8.7-3.7.9-5.6.6Z"/></g></svg>`;
+const P = { priya: ['Priya', '#c2185b'], arjun: ['Arjun', '#1565c0'], meera: ['Meera', '#2e7d32'], dev: ['Dev', '#ef6c00'], kabir: ['Kabir', '#6a1b9a'], bot: ['Claim Claws', ''] };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const av = (id) => id === 'bot' ? `<div class="av bot">${CLAW('#fff')}</div>` : `<div class="av" style="background:${P[id][1]}">${P[id][0][0]}</div>`;
+const bubble = (id, text, at = '', small = false) => `<div class="row${id === 'bot' ? ' bot' : ''}">${small && id !== 'bot' ? '' : av(id)}<div class="msg">${small && id !== 'bot' ? '' : `<div class="who" style="${id === 'bot' ? '' : `color:${P[id][1]}`}">${P[id][0]}</div>`}<span class="body">${esc(text)}</span>${at ? `<span class="at">${at}</span>` : ''}</div></div>`;
+
+// ---------- easing / helpers ----------
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const E = { out: (t) => 1 - (1 - t) ** 4, io: (t) => (t < .5 ? 8 * t ** 4 : 1 - 8 * (1 - t) ** 4), back: (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2, lin: (t) => t,
+  spring: (t) => 1 - Math.exp(-7 * t) * Math.cos(9 * t) };
+const p = (t, a, b, e = E.out) => e(clamp((t - a) / (b - a)));
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = (id) => document.getElementById(id);
+const set = (el, o, y = 0, s = 1, extra = '') => { el.style.opacity = o; el.style.transform = `translateY(${y}px) scale(${s}) ${extra}`; };
+const pop = (el, t, at, d = .55) => { const k = p(t, at, at + d, E.out); set(el, k, (1 - k) * 26, lerp(.96, 1, k)); };
+
+// ---------- timeline (seconds); scene lengths can be overridden by window.TIMES ----------
+const T = Object.assign({ s1: 7.5, s2: 11, s3: 6.5, s4: 34, s5: 8.5, s6: 8, s7: 10, s8: 7 }, window.TIMES || {});
+const order = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
+const start = {}; let acc = 0; for (const s of order) { start[s] = acc; acc += T[s]; }
+window.DURATION = acc; window.START = start;
+const FADE = .45;
+
+// ---------- scene 1 ----------
+const hook = [['arjun', "Nani's train gets in at 6:10 on the 24th. Who's picking her up? 🚉"]];
+$('hookChat').innerHTML = hook.map(([id, t]) => bubble(id, t)).join('') + '<div class="row" id="typing"><div class="av" style="background:#d0d5dd">?</div><div class="msg" style="padding:22px 28px"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div></div>';
+function s1(t) {
+  const rows = [...$('hookChat').children];
+  pop(rows[0], t, .3, .6); pop(rows[1], t, 1.6, .4);
+  [...rows[1].querySelectorAll('.tdot')].forEach((d, i) => { d.style.opacity = .3 + .7 * Math.max(0, Math.sin((t * 6) - i * .9)); });
+  // the typing stops... and nobody answers
+  if (t > 4.4) rows[1].style.opacity = 1 - p(t, 4.4, 4.8);
+  const fade = p(t, 5.0, 5.5); rows[0].style.opacity = Math.min(+rows[0].style.opacity, 1 - fade * .9); rows[0].style.filter = `blur(${fade * 4}px)`;
+  const k = p(t, 5.3, 5.9, E.out); $('hookLine').style.opacity = k; $('hookLine').style.transform = `scale(${lerp(1.15, 1, k)})`;
+  const k2 = p(t, 6.0, 6.6); set($('hookSub'), k2, (1 - k2) * 16);
+}
+
+// ---------- scene 2 ----------
+const prob = [
+  ['kabir', 'Dev can pick up Nani, he has the car', 'Dev never said yes'],
+  ['kabir', 'I can probably get the cake', 'Heard as a promise'],
+  ['priya', "something came up, can't do the table 😞", 'Lost at message 140'],
+];
+$('probCards').innerHTML = prob.map(([id, text, st], i) => `<div class="card pc" style="position:absolute;left:${110 + i * 580}px;top:400px;width:540px;height:420px;padding:40px">${bubble(id, text)}<div class="stamp" style="left:40px;bottom:40px;font-size:30px">${st}</div></div>`).join('');
+function s2(t) {
+  const k = p(t, .1, .9); set($('probTitle'), k, (1 - k) * 30);
+  [...document.querySelectorAll('.pc')].forEach((c, i) => {
+    const at = [1.2, 5.0, 7.9][i]; pop(c, t, at, .7);
+    const st = c.querySelector('.stamp'); const s = p(t, at + 1.0, at + 1.45, E.back);
+    st.style.opacity = clamp(s * 3); st.style.transform = `rotate(-4deg) scale(${lerp(1.6, 1, s)})`;
+  });
+}
+
+// ---------- scene 3 ----------
+$('bigMark').innerHTML = `<div style="width:150px;height:150px">${CLAW('#ff4b3e')}</div>`;
+function s3(t) {
+  const w = p(t, 0, .7, E.io); $('wipe').style.clipPath = `circle(${w * 130}% at 50% 50%)`;
+  const m = p(t, .5, 1.6, E.spring); $('bigMark').style.transform = `scale(${m}) rotate(${(1 - m) * -20}deg)`; $('bigMark').style.opacity = clamp(m * 2);
+  const wd = p(t, 1.1, 1.9); set($('word'), wd, (1 - wd) * 40);
+  const tg = p(t, 1.8, 2.6); set($('tag'), tg, (1 - tg) * 30);
+}
+
+// ---------- scene 4: the app ----------
+const G = [ // group messages: [time in scene, who, text, clock]
+  [0.8, 'arjun', "Nani's train gets in at 6:10 on the 24th, someone has to pick her up", '20:10'],
+  [1.8, 'priya', "I'll book Kebab Corner for 12", '20:10'],
+  [2.9, 'bot', 'Priya has dibs on #2 book Kebab Corner for 12 (by Thu 24 Dec, 7pm).', '20:11'],
+  [5.8, 'meera', "I'll book the table too, I know the owner", '20:11'],
+  [6.9, 'bot', 'Priya already has dibs on #2 book Kebab Corner for 12 (since Fri 18 Dec, 8:10pm). Meera, nothing for you to do here unless Priya hands it back.', '20:11'],
+  [10.6, 'kabir', 'Dev can pick up Nani, he has the car', '20:11'],
+  [11.8, 'bot', 'Asked Dev privately about #1 pick up Nani from train station. Until Dev says yes, nobody has dibs on it.', '20:12'],
+  [17.6, 'bot', 'Dev said yes: Dev has dibs on #1 pick up Nani from train station.', '09:10'],
+  [19.8, 'meera', 'someone should get the cake from Theobroma, they close at 8', '09:12'],
+  [20.8, 'kabir', 'I can probably get the cake if work finishes early', '09:13'],
+  [25.3, 'priya', "guys something came up, I can't do the table anymore 😞", '19:30'],
+  [26.3, 'bot', "Priya can't do #2 book Kebab Corner for 12 any more, so nobody has dibs on it (needed by Thu 24 Dec, 7pm). Who can take it? Reply \"dibs\".", '19:30'],
+  [27.8, 'arjun', "dibs, I'll call them tonight", '19:31'],
+  [28.5, 'bot', 'Arjun has dibs on #2 book Kebab Corner for 12 (by Thu 24 Dec, 7pm).', '19:31'],
+  [31.0, 'bot', '❗ Nobody has dibs on #3 get cake from Theobroma, and it\'s needed by Thu 24 Dec, 8pm. Reply "dibs" to take it.', '09:00'],
+  [33.4, 'kabir', "ok fine I'll get the cake 🎂", '09:02'],
+  [34.2, 'bot', 'Kabir has dibs on #3 get cake from Theobroma (by Thu 24 Dec, 8pm).', '09:02'],
+];
+const D = { // private messages
+  dev: [[12.5, 'bot', 'Kabir suggested you for #1 pick up Nani from train station (by Thu 24 Dec, 6:10pm). Is it yours? Reply "dibs" to take it, or "can\'t".', '20:12'], [16.9, 'dev', "sorry was asleep 😅 yes I'll get Nani", '09:10']],
+};
+const CLOCKS = [[0, 'Fri 18 Dec, 20:10'], [16.3, 'Sat 19 Dec, 09:10'], [24.9, 'Tue 22 Dec, 19:30'], [30.4, 'Wed 23 Dec, 09:00']];
+const NANI = 'pick up Nani from train station', TABLE = 'book Kebab Corner for 12', CAKE = 'get cake from Theobroma';
+const B = [ // board states over time: [time, tasks]
+  [0, []],
+  [1.3, [['open', 1, NANI, 'Nobody has dibs', 'due Thu 24 Dec, 18:10']]],
+  [2.9, [['open', 1, NANI, 'Nobody has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
+  [11.8, [['open', 1, NANI, 'Nobody has dibs', 'asked Dev · due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
+  [17.6, [['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
+  [20.3, [['open', 3, CAKE, 'Nobody has dibs', 'due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
+  [21.3, [['open', 3, CAKE, 'Nobody has dibs', 'maybe Kabir · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
+  [26.3, [['open', 2, TABLE, 'Nobody has dibs', 'due Thu 24 Dec, 19:00'], ['open', 3, CAKE, 'Nobody has dibs', 'maybe Kabir · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10']]],
+  [28.5, [['open', 3, CAKE, 'Nobody has dibs', 'maybe Kabir · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Arjun has dibs', 'due Thu 24 Dec, 19:00']]],
+  [34.2, [['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Arjun has dibs', 'due Thu 24 Dec, 19:00'], ['mine', 3, CAKE, 'Kabir has dibs', 'due Thu 24 Dec, 20:00']]],
+];
+// scene 4 runs on a fixed stage: chat left, board right, Dev's private chat slides in. No camera moves.
+$('chatAv').innerHTML = `<div style="width:28px;height:28px">${CLAW('#fff')}</div>`;
+$('sfeed').innerHTML = G.map(([, id, text, at]) => bubble(id, text, at)).join('');
+$('dmfeed').innerHTML = D.dev.map(([, w, text, at]) => bubble(w, text, at, true)).join('');
+const sRows = [...$('sfeed').children]; const dRows = [...$('dmfeed').children];
+const FEAT = [ // [from, to, kicker, headline]
+  [0, 1.7, 'Christmas at Nani’s', 'Five cousins. One group chat.'],
+  [1.7, 5.6, 'Claims', 'Say it, and it’s yours.'],
+  [5.6, 10.4, 'Already taken', 'No double bookings.'],
+  [10.4, 19.6, 'Volunteered?', 'Only Dev can say yes for Dev.'],
+  [19.6, 24.8, 'Maybes', '“Probably” isn’t a yes.'],
+  [24.8, 30.2, 'Plans change', 'Dropped jobs go back to the group.'],
+  [30.2, 37.5, 'Reminders', 'The clock does the nagging.'],
+]
+$('feat').innerHTML = FEAT.map(([, , k, h]) => `<div class="feat"><span class="k">${k}</span><b>${h}</b></div>`).join('');
+let lastBoardKey = '';
+function s4(t) {
+  // panes rise in, one after another
+  [['chatPane', 0], ['boardPane', .25]].forEach(([id, d]) => { const k = p(t, d, d + 1.0); set($(id), k, (1 - k) * 70, lerp(.97, 1, k)); });
+  const dm = p(t, 12.0, 12.8, E.out); $('dmPane').style.opacity = dm; $('dmPane').style.transform = `translateX(${(1 - dm) * 120}px)`;
+  const pulseDm = Math.max(0, 1 - Math.abs(t - 12.8) / .8, 1 - Math.abs(t - 17.1) / .8);
+  $('dmPane').style.boxShadow = `0 0 0 ${pulseDm * 6}px rgba(255,75,62,${.25 * pulseDm}), 0 30px 60px -20px rgba(16,24,40,.18)`;
+  // headline
+  [...$('feat').children].forEach((el, i) => { const [a, b] = FEAT[i]; const k = Math.min(p(t, a + .05, a + .6), 1 - p(t, b - .3, b)); set(el, k, (1 - k) * 18); });
+  // clock
+  const clk = [...CLOCKS].reverse().find(([at]) => t >= at); $('sclock').textContent = clk[1];
+  const jump = Math.max(...CLOCKS.slice(1).map(([at]) => clamp(1 - Math.abs(t - at - .3) / .7)));
+  $('clockPill').style.transform = `scale(${1 + jump * .08})`; $('clockPill').style.borderColor = jump > .05 ? `rgba(255,75,62,${jump})` : '';
+  // messages
+  sRows.forEach((el, i) => { const at = G[i][0]; el.style.display = t >= at ? '' : 'none'; pop(el, t, at, .45); });
+  dRows.forEach((el, i) => { const at = D.dev[i][0]; el.style.display = t >= at ? '' : 'none'; pop(el, t, at, .45); });
+  // board
+  const state = [...B].reverse().find(([at]) => t >= at); const key = String(state[0]);
+  if (key !== lastBoardKey) {
+    lastBoardKey = key; const tasks = state[1];
+    $('sboard').innerHTML = tasks.length ? tasks.map(([st, n, title, pill, sub]) => `<div class="stask ${st}"><div class="n">#${n}</div><div class="t">${title}</div><div class="s"><span class="pill">${pill}</span><span>${sub}</span></div></div>`).join('') : '<div style="color:var(--muted);font-size:18px;padding:30px 0;text-align:center">Jobs appear here when someone mentions one.</div>';
+    const c = { done: 0, mine: 0, open: 0 }; tasks.forEach(([st]) => c[st]++);
+    $('sbar').innerHTML = tasks.length ? ['done', 'mine', 'open'].map((k) => `<i style="flex-grow:${c[k]};background:var(--${k})"></i>`).join('') : '';
+    $('slegend').innerHTML = [['done', 'done'], ['mine', 'claimed'], ['open', 'nobody has it']].map(([k, l]) => `<span><i class="dot" style="background:var(--${k})"></i><b>${c[k]}</b> ${l}</span>`).join('');
+  }
+  const bk = p(t, state[0], state[0] + .5, E.back);
+  [...$('sboard').children].forEach((el) => { el.style.transform = `scale(${lerp(.96, 1, bk)})`; });
+  const bp = state[0] > 0 ? clamp(1 - (t - state[0]) / 1.0) : 0;
+  $('boardPane').style.boxShadow = `0 0 0 ${bp * 6}px rgba(255,75,62,${.22 * bp}), 0 2px 4px rgba(16,24,40,.04), 0 30px 60px -20px rgba(16,24,40,.18)`;
+  // slow push-in on the whole stage
+  $('stage').style.transform = `scale(${1 + .03 * clamp(t / 37)})`;
+  $('realnote').style.opacity = p(t, 1, 2);
+}
+
+// ---------- scene 5: real footage ----------
+let realFrame = -1; const REAL_FIRST = 1, REAL_STEP = 2, REAL_FROM = 330;
+async function s5(t) {
+  const e = p(t, 0, .9); $('brow').style.transform = `translateY(${(1 - e) * 80}px) scale(${lerp(.94, 1, e)})`; $('brow').style.opacity = e;
+  set($('realBadge'), p(t, .5, 1.1), (1 - p(t, .5, 1.1)) * 20);
+  const f = Math.min(1080, REAL_FROM + Math.floor(t * 30) * REAL_STEP);
+  if (f !== realFrame) { realFrame = f; const img = $('real'); img.src = `frames/f${String(f).padStart(4, '0')}.jpg`; try { await img.decode(); } catch {} }
+}
+
+// ---------- scene 6 ----------
+const CHIPS = ['Telegram channel', 'Sender identity from OpenClaw', '6 plugin tools', 'Ambient group reading', 'before_prompt_build hook', 'before_tool_call guard', 'Background clock service', 'Plain-code rules, 9 tests'];
+$('chips').innerHTML = CHIPS.map((c) => `<div class="chip"><i></i>${c}</div>`).join('');
+function s6(t) {
+  const k = p(t, .1, .9); set($('hoodTitle'), k, (1 - k) * 30);
+  [...$('chips').children].forEach((c, i) => pop(c, t, 1.4 + i * .28, .5));
+}
+
+// ---------- scene 7 ----------
+// window.NUMBERS = { total, plain, claws }: jobs nobody had, and how many of them each one flagged
+const NUM = window.NUMBERS || { total: 55, plain: 40, claws: null };
+$('stats').innerHTML = [['An AI reading the whole chat afterwards', NUM.plain, false], ['Claim Claws, reading along', NUM.claws, true]].map(([l, v, me], i) => `<div class="card stat" id="st${i}" style="padding:44px 48px;${me ? 'background:linear-gradient(135deg,#ff4b3e,#ff7a45);color:#fff;border:0' : ''}"><div style="font-size:26px;font-weight:600;${me ? '' : 'color:var(--soft)'}">${l}</div><div style="display:flex;align-items:baseline;gap:14px;margin-top:18px"><span class="big" style="font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:1">${v == null ? '…' : 0}</span><span style="font-size:44px;font-weight:700;opacity:.75">of ${NUM.total}</span></div><div style="font-size:24px;font-weight:600;margin-top:8px;${me ? 'opacity:.9' : 'color:var(--soft)'}">flagged as nobody's</div></div>`).join('');
+function s7(t) {
+  const k = p(t, .1, .9); set($('numTitle'), k, (1 - k) * 30);
+  [NUM.plain, NUM.claws].forEach((v, i) => {
+    const c = $(`st${i}`); pop(c, t, 1.0 + i * 1.6, .6);
+    if (v != null) c.querySelector('.big').textContent = Math.round(v * p(t, 1.3 + i * 1.6, 2.6 + i * 1.6));
+  });
+  $('numNote').style.opacity = p(t, 3.5, 4.5);
+}
+
+// ---------- scene 8 ----------
+$('ctaMark').innerHTML = `<div style="width:110px;height:110px">${CLAW('#fff')}</div>`;
+function s8(t) {
+  const m = p(t, .1, 1.1, E.spring); $('ctaMark').style.transform = `scale(${m})`; $('ctaMark').style.opacity = clamp(m * 2);
+  const w = p(t, .6, 1.4); set($('ctaWord'), w, (1 - w) * 40);
+  const s = p(t, 1.2, 2); set($('ctaSub'), s, (1 - s) * 20);
+  const u = p(t, 1.8, 2.6, E.back); set($('ctaUrl'), clamp(u * 1.5), 0, lerp(.9, 1, u));
+  const a = p(t, 4.6, 5.3); set($('ctaAsk'), a, (1 - a) * 14);
+}
+
+const capEl = document.createElement('div'); capEl.id = 'caps'; document.body.append(capEl);
+const CAPS = window.CAPS || [];
+function captions(t) { const c = CAPS.find(([a, b]) => t >= a && t < b + .15); capEl.textContent = c ? c[2] : ''; capEl.style.opacity = c ? 1 : 0; }
+const FN = { s1, s2, s3, s4, s5, s6, s7, s8 };
+window.render = async (t) => {
+  captions(t);
+  for (const s of order) {
+    const el = $(s); const a = start[s]; const b = a + T[s];
+    const vis = t >= a - FADE && t < b + FADE;
+    if (!vis) { el.style.opacity = 0; el.style.visibility = 'hidden'; continue; }
+    el.style.visibility = 'visible';
+    // cross-fade with the next scene; scene 3 cuts in on its own wipe
+    const fin = s === 's1' || s === 's3' ? 1 : p(t, a - FADE, a + FADE, E.lin);
+    const fout = s === 's8' || s === 's2' ? 1 : 1 - p(t, b - FADE, b + FADE, E.lin);
+    el.style.opacity = Math.min(fin, fout);
+    el.style.zIndex = order.indexOf(s);
+    // slow push-in on static scenes, so nothing ever sits still
+    if (s !== 's4' && s !== 's3') el.style.transform = `scale(${1 + .035 * clamp((t - a + FADE) / (T[s] + 2 * FADE))})`;
+    await FN[s](Math.max(0, t - a));
+  }
+};
+window.ready = document.fonts.ready.then(() => true);
+}
+</script>
+</body>
+</html>

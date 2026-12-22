@@ -17,15 +17,19 @@ async function waitForDibs(after, { count = 1, timeout = 45_000, settle = 2500 }
   }
 }
 const lastN = async () => Math.max(0, ...(await log()).map((m) => m.n));
-const caption = (text) => post('/api/caption', { text });
+// Cues: seconds since recording started, for editing the footage later. NOCAPTION=1 records without captions.
+const cues = []; let t0 = Date.now();
+const cue = (kind, text) => cues.push({ t: +((Date.now() - t0) / 1000).toFixed(2), kind, text });
+const caption = (text) => { cue('caption', text); return process.env.NOCAPTION ? Promise.resolve() : post('/api/caption', { text }); };
 async function say(from, text, { where = 'group', expect = 1, pause = 1500 } = {}) {
   const before = await lastN();
+  cue('say', `${from}${where === 'dm' ? ' (private)' : ''}: ${text}`);
   await post('/api/say', { from, where, text });
   const got = expect ? await waitForDibs(before, { count: expect }) : (await sleep(9000), []);
   await sleep(pause);
   return got;
 }
-async function clock(iso, wait = 6000) { await post('/api/clock', { now: iso }); await sleep(wait); }
+async function clock(iso, wait = 6000) { cue('clock', iso); await post('/api/clock', { now: iso }); await sleep(wait); }
 
 const SCRIPT = async () => {
   await clock('2026-12-18T20:10:00+05:30', 1500);
@@ -88,8 +92,12 @@ try {
   browser = await chromium.launch();
   ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, recordVideo: { dir: out, size: { width: 1920, height: 1080 } } });
   const page = await ctx.newPage();
+  t0 = Date.now();
   await page.goto(`${SIM}/?video`);
   await sleep(2000);
 } catch (err) { console.log(`not recording: ${err.message}`); }
 await SCRIPT();
+cue('end', '');
 if (ctx) { await ctx.close(); await browser.close(); console.log(`video saved in ${out}/`); }
+const { writeFileSync, mkdirSync } = await import('node:fs');
+mkdirSync(out, { recursive: true }); writeFileSync(`${out}/cues.json`, JSON.stringify(cues, null, 1));
