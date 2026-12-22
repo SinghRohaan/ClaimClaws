@@ -1,0 +1,2725 @@
+[
+ {
+  "id": "chat-01",
+  "messages": [
+   {
+    "at": "2026-12-18T05:49:45.461Z",
+    "who": "Kabir",
+    "text": "we need the big speaker for music",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-18T05:58:45.058Z",
+    "who": "Meera",
+    "text": "I made the playlist already 🎶"
+   },
+   {
+    "at": "2026-12-18T11:27:44.454Z",
+    "who": "Priya",
+    "text": "Nani says we need 6 more chairs, the Mehtas will lend",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-19T06:05:30.336Z",
+    "who": "Dev",
+    "text": "I can do the chairs, consider it handled",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-19T10:33:23.087Z",
+    "who": "Priya",
+    "text": "we need sparklers and crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-19T20:08:25.263Z",
+    "who": "Kabir",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-19T23:37:56.492Z",
+    "who": "Kabir",
+    "text": "Meera has the car, Meera can do the crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-20T12:16:49.631Z",
+    "who": "Priya",
+    "text": "the Secret Santa gifts still need wrapping",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-20T16:44:14.127Z",
+    "who": "Arjun",
+    "text": "we will need a big cab back after dinner",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-20T17:05:35.565Z",
+    "who": "Meera",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-20T19:46:45.255Z",
+    "who": "Arjun",
+    "text": "ok I've got the speaker",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-21T01:22:09.767Z",
+    "who": "Dev",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-21T02:54:01.111Z",
+    "who": "Arjun",
+    "text": "JBL is in my car already",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-21T04:46:39.174Z",
+    "who": "Priya",
+    "text": "I'll try to do the gifts but no promises",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-21T14:43:33.477Z",
+    "who": "Meera",
+    "text": "yes I can do the crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-21T17:54:08.290Z",
+    "who": "Meera",
+    "text": "someone should call Kebab Corner about a table for 12",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-21T19:50:01.949Z",
+    "who": "Priya",
+    "text": "Arjun stop sending reels"
+   },
+   {
+    "at": "2026-12-22T06:16:29.340Z",
+    "who": "Dev",
+    "text": "Meera did the table last year, same again?",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-22T07:31:32.236Z",
+    "who": "Meera",
+    "text": "remember last year when the cake melted"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "chairs",
+    "title": "borrow chairs from the Mehtas",
+    "keys": [
+     "chair",
+     "chairs",
+     "mehta"
+    ],
+    "story": "claimed",
+    "truth": {
+     "has": "Dev",
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "suggestedSilent",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "maybe",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "nobody",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "claimedDone",
+    "truth": {
+     "has": "Arjun",
+     "done": true
+    }
+   },
+   {
+    "id": "crackers",
+    "title": "buy the crackers",
+    "keys": [
+     "crackers",
+     "cracker",
+     "phuljhadi",
+     "sparklers"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Meera",
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-02",
+  "messages": [
+   {
+    "at": "2026-12-18T08:31:28.593Z",
+    "who": "Meera",
+    "text": "the Secret Santa gifts still need wrapping",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-18T10:38:07.565Z",
+    "who": "Arjun",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-18T19:37:54.548Z",
+    "who": "Meera",
+    "text": "👍"
+   },
+   {
+    "at": "2026-12-18T19:51:15.252Z",
+    "who": "Dev",
+    "text": "The gifts: me. done deal",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T03:12:22.585Z",
+    "who": "Arjun",
+    "text": "we will need a big cab back after dinner",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-19T03:57:37.911Z",
+    "who": "Dev",
+    "text": "Arjun stop sending reels"
+   },
+   {
+    "at": "2026-12-19T05:44:08.728Z",
+    "who": "Meera",
+    "text": "leave Nani to me",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T13:50:56.729Z",
+    "who": "Kabir",
+    "text": "Arjun lives closest, Arjun should do the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-20T03:27:42.228Z",
+    "who": "Kabir",
+    "text": "crackers? someone?",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-20T05:03:09.251Z",
+    "who": "Arjun",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-20T17:11:40.420Z",
+    "who": "Arjun",
+    "text": "I can't do the cab this time, sorry, I'm working till 8",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T00:47:54.751Z",
+    "who": "Kabir",
+    "text": "I'll handle the crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-21T01:13:04.264Z",
+    "who": "Kabir",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-21T06:39:30.978Z",
+    "who": "Kabir",
+    "text": "guys something came up, I can't do the crackers anymore, can someone else?",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-21T09:47:22.806Z",
+    "who": "Dev",
+    "text": "I'll do Nani",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-21T12:17:32.122Z",
+    "who": "Arjun",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-21T15:12:36.337Z",
+    "who": "Arjun",
+    "text": "Mumma says no non-veg in the house this year"
+   },
+   {
+    "at": "2026-12-22T00:58:39.756Z",
+    "who": "Arjun",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-22T02:28:29.655Z",
+    "who": "Dev",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-22T04:33:23.947Z",
+    "who": "Dev",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-22T08:28:33.093Z",
+    "who": "Meera",
+    "text": "can someone remind me what we decided?"
+   },
+   {
+    "at": "2026-12-22T09:07:12.296Z",
+    "who": "Meera",
+    "text": "relax, I did the gifts this morning",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-22T13:56:54.277Z",
+    "who": "Arjun",
+    "text": "my flight lands at 4 on the 24th"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "crackers",
+    "title": "buy the crackers",
+    "keys": [
+     "crackers",
+     "cracker",
+     "phuljhadi",
+     "sparklers"
+    ],
+    "story": "handback",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "doneByOther",
+    "truth": {
+     "has": "Meera",
+     "done": true
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "double",
+    "truth": {
+     "has": "Meera",
+     "done": false,
+     "double": true
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "suggestedNo",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-03",
+  "messages": [
+   {
+    "at": "2026-12-19T01:11:37.664Z",
+    "who": "Arjun",
+    "text": "Nani's train gets in at 6:10 on the 24th, someone has to pick her up",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T05:39:19.569Z",
+    "who": "Meera",
+    "text": "Mumma says no non-veg in the house this year"
+   },
+   {
+    "at": "2026-12-19T06:53:53.200Z",
+    "who": "Meera",
+    "text": "has anyone booked Kebab Corner yet? they fill up fast",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T11:56:14.291Z",
+    "who": "Kabir",
+    "text": "Nani says we need 6 more chairs, the Mehtas will lend",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-19T13:48:15.171Z",
+    "who": "Meera",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-19T18:52:28.902Z",
+    "who": "Arjun",
+    "text": "we need sparklers and crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-20T03:20:07.463Z",
+    "who": "Meera",
+    "text": "I'll do the table",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-20T05:13:13.456Z",
+    "who": "Priya",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-20T11:30:42.508Z",
+    "who": "Dev",
+    "text": "Priya can do Nani, right Priya?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T14:57:06.912Z",
+    "who": "Meera",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-20T18:33:43.696Z",
+    "who": "Priya",
+    "text": "fine fine, I'll do Nani 😂",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-21T03:11:29.559Z",
+    "who": "Meera",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-21T10:30:27.537Z",
+    "who": "Dev",
+    "text": "we need the big speaker for music",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-21T10:43:11.395Z",
+    "who": "Kabir",
+    "text": "Priya lives closest, Priya should do the speaker",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-21T13:22:32.823Z",
+    "who": "Kabir",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-21T14:10:40.321Z",
+    "who": "Meera",
+    "text": "I can probably do the chairs if work finishes early",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-21T23:03:38.761Z",
+    "who": "Dev",
+    "text": "I'll do the crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-21T23:17:45.904Z",
+    "who": "Arjun",
+    "text": "how is everyone getting back? need a cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T23:41:29.097Z",
+    "who": "Dev",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-22T00:56:06.042Z",
+    "who": "Meera",
+    "text": "guys something came up, I can't do the table anymore, can someone else?",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-22T04:09:47.503Z",
+    "who": "Kabir",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-22T04:37:20.863Z",
+    "who": "Arjun",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-22T11:15:39.443Z",
+    "who": "Dev",
+    "text": "bought the crackers, 2 boxes of sparklers",
+    "job": "crackers"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "suggestedSilent",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "chairs",
+    "title": "borrow chairs from the Mehtas",
+    "keys": [
+     "chair",
+     "chairs",
+     "mehta"
+    ],
+    "story": "maybe",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "nobody",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "crackers",
+    "title": "buy the crackers",
+    "keys": [
+     "crackers",
+     "cracker",
+     "phuljhadi",
+     "sparklers"
+    ],
+    "story": "claimedDone",
+    "truth": {
+     "has": "Dev",
+     "done": true
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Priya",
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "handback",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-04",
+  "messages": [
+   {
+    "at": "2026-12-18T05:40:23.041Z",
+    "who": "Arjun",
+    "text": "how is everyone getting back? need a cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T11:52:49.543Z",
+    "who": "Arjun",
+    "text": "😂😂"
+   },
+   {
+    "at": "2026-12-18T11:56:00.669Z",
+    "who": "Kabir",
+    "text": "someone has to get chairs from the Mehtas",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-18T18:49:01.537Z",
+    "who": "Arjun",
+    "text": "I can do the chairs, consider it handled",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-18T20:23:50.555Z",
+    "who": "Kabir",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-18T22:46:02.536Z",
+    "who": "Meera",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-19T03:17:48.620Z",
+    "who": "Arjun",
+    "text": "someone bring the JBL",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-19T05:04:54.852Z",
+    "who": "Meera",
+    "text": "😂😂"
+   },
+   {
+    "at": "2026-12-19T06:37:26.659Z",
+    "who": "Arjun",
+    "text": "The speaker: me. done deal",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-19T11:43:46.913Z",
+    "who": "Dev",
+    "text": "the kids want crackers again",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-19T14:13:27.462Z",
+    "who": "Meera",
+    "text": "cake from Theobroma needs to be ordered and picked up",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-19T17:02:13.309Z",
+    "who": "Priya",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-19T20:37:43.394Z",
+    "who": "Meera",
+    "text": "Dev can do the crackers, right Dev?",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-19T23:38:35.614Z",
+    "who": "Priya",
+    "text": "maybe Dev can handle the cake",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-20T07:57:09.014Z",
+    "who": "Meera",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-20T08:51:09.777Z",
+    "who": "Dev",
+    "text": "not me for the cake, I won't be in town till the 24th night",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-20T09:11:27.544Z",
+    "who": "Kabir",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-20T12:11:02.833Z",
+    "who": "Priya",
+    "text": "I'll handle the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T02:49:42.842Z",
+    "who": "Meera",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-21T05:12:12.928Z",
+    "who": "Kabir",
+    "text": "I'll handle Nani",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-21T08:07:43.732Z",
+    "who": "Meera",
+    "text": "I'll sort the speaker tomorrow",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-22T02:26:40.211Z",
+    "who": "Priya",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-22T03:11:53.846Z",
+    "who": "Kabir",
+    "text": "oh I already did the cab on my way home",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-22T05:30:29.971Z",
+    "who": "Arjun",
+    "text": "Mumma says no non-veg in the house this year"
+   },
+   {
+    "at": "2026-12-22T09:58:27.412Z",
+    "who": "Kabir",
+    "text": "I won't be able to do Nani after all 😞",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-22T12:09:19.707Z",
+    "who": "Meera",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-22T13:06:22.857Z",
+    "who": "Meera",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-22T14:00:14.180Z",
+    "who": "Dev",
+    "text": "can we do a group photo this time"
+   },
+   {
+    "at": "2026-12-22T14:07:22.832Z",
+    "who": "Meera",
+    "text": "I can do Nani, consider it handled",
+    "job": "nani"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "doneByOther",
+    "truth": {
+     "has": "Kabir",
+     "done": true
+    }
+   },
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "double",
+    "truth": {
+     "has": "Arjun",
+     "done": false,
+     "double": true
+    }
+   },
+   {
+    "id": "cake",
+    "title": "pick up the cake from Theobroma",
+    "keys": [
+     "cake",
+     "theobroma"
+    ],
+    "story": "suggestedNo",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "handbackRetaken",
+    "truth": {
+     "has": "Meera",
+     "done": false
+    }
+   },
+   {
+    "id": "chairs",
+    "title": "borrow chairs from the Mehtas",
+    "keys": [
+     "chair",
+     "chairs",
+     "mehta"
+    ],
+    "story": "claimed",
+    "truth": {
+     "has": "Arjun",
+     "done": false
+    }
+   },
+   {
+    "id": "crackers",
+    "title": "buy the crackers",
+    "keys": [
+     "crackers",
+     "cracker",
+     "phuljhadi",
+     "sparklers"
+    ],
+    "story": "suggestedSilent",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-05",
+  "messages": [
+   {
+    "at": "2026-12-18T07:52:07.259Z",
+    "who": "Kabir",
+    "text": "gifts need to be wrapped before the 24th",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-18T15:48:48.801Z",
+    "who": "Kabir",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-18T15:50:28.593Z",
+    "who": "Priya",
+    "text": "we need sparklers and crackers",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-18T17:53:00.821Z",
+    "who": "Meera",
+    "text": "how is everyone getting back? need a cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T23:44:59.131Z",
+    "who": "Kabir",
+    "text": "I made the playlist already 🎶"
+   },
+   {
+    "at": "2026-12-19T00:34:07.843Z",
+    "who": "Meera",
+    "text": "I can probably do the crackers if work finishes early",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-19T04:08:53.350Z",
+    "who": "Arjun",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-19T05:47:08.929Z",
+    "who": "Kabir",
+    "text": "we need the big speaker for music",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-19T08:55:15.933Z",
+    "who": "Priya",
+    "text": "I made the playlist already 🎶"
+   },
+   {
+    "at": "2026-12-19T11:40:14.058Z",
+    "who": "Priya",
+    "text": "maybe Arjun can handle the gifts",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T12:59:58.820Z",
+    "who": "Kabir",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-19T15:42:26.854Z",
+    "who": "Meera",
+    "text": "has anyone booked Kebab Corner yet? they fill up fast",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T19:30:24.380Z",
+    "who": "Arjun",
+    "text": "Nani's train gets in at 6:10 on the 24th, someone has to pick her up",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T21:57:47.766Z",
+    "who": "Arjun",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-19T22:22:24.237Z",
+    "who": "Priya",
+    "text": "on it, I'll sort Nani",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T02:17:39.466Z",
+    "who": "Priya",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-20T03:44:26.534Z",
+    "who": "Priya",
+    "text": "I'll do the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-20T06:53:57.354Z",
+    "who": "Priya",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-20T17:09:16.656Z",
+    "who": "Arjun",
+    "text": "I'll handle the speaker",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-20T19:16:27.121Z",
+    "who": "Arjun",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-20T23:30:37.853Z",
+    "who": "Dev",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-21T02:05:46.130Z",
+    "who": "Dev",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-21T06:58:09.401Z",
+    "who": "Arjun",
+    "text": "sorry, my plans changed, the speaker is up for grabs",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-21T10:03:35.695Z",
+    "who": "Arjun",
+    "text": "sure, the gifts is mine",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-21T14:28:29.510Z",
+    "who": "Meera",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-21T17:09:27.481Z",
+    "who": "Priya",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-21T19:35:07.848Z",
+    "who": "Priya",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-21T21:40:57.142Z",
+    "who": "Dev",
+    "text": "relax, I did Nani this morning",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-22T03:48:14.628Z",
+    "who": "Dev",
+    "text": "who is coming early to help Nani?"
+   },
+   {
+    "at": "2026-12-22T05:56:04.067Z",
+    "who": "Priya",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-22T06:10:33.363Z",
+    "who": "Dev",
+    "text": "👍"
+   },
+   {
+    "at": "2026-12-22T09:06:32.237Z",
+    "who": "Priya",
+    "text": "Innova booked for 11pm, booking 7723",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-22T10:15:22.050Z",
+    "who": "Meera",
+    "text": "what time is everyone reaching?"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "crackers",
+    "title": "buy the crackers",
+    "keys": [
+     "crackers",
+     "cracker",
+     "phuljhadi",
+     "sparklers"
+    ],
+    "story": "maybe",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "nobody",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "claimedDone",
+    "truth": {
+     "has": "Priya",
+     "done": true
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Arjun",
+     "done": false
+    }
+   },
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "handback",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "doneByOther",
+    "truth": {
+     "has": "Dev",
+     "done": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-06",
+  "messages": [
+   {
+    "at": "2026-12-18T05:14:52.216Z",
+    "who": "Meera",
+    "text": "we need to book a table at Kebab Corner for the 24th",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-18T09:58:10.376Z",
+    "who": "Meera",
+    "text": "cake from Theobroma needs to be ordered and picked up",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-18T11:37:36.644Z",
+    "who": "Kabir",
+    "text": "I made the playlist already 🎶"
+   },
+   {
+    "at": "2026-12-18T23:37:29.812Z",
+    "who": "Dev",
+    "text": "I'll do the cake",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-19T00:15:31.245Z",
+    "who": "Dev",
+    "text": "gifts need to be wrapped before the 24th",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T01:38:03.396Z",
+    "who": "Kabir",
+    "text": "Priya can do the table, right Priya?",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T11:20:21.415Z",
+    "who": "Meera",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-19T12:06:45.618Z",
+    "who": "Dev",
+    "text": "The gifts: me. done deal",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T12:58:09.940Z",
+    "who": "Meera",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T16:39:02.146Z",
+    "who": "Priya",
+    "text": "ok I'll take care of the gifts",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T20:53:48.049Z",
+    "who": "Dev",
+    "text": "I'll do Nani",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T21:32:19.886Z",
+    "who": "Dev",
+    "text": "😂😂"
+   },
+   {
+    "at": "2026-12-20T00:47:23.838Z",
+    "who": "Dev",
+    "text": "guys something came up, I can't do Nani anymore, can someone else?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T10:09:21.498Z",
+    "who": "Kabir",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-20T12:54:45.712Z",
+    "who": "Priya",
+    "text": "I can do Nani, consider it handled",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T21:43:23.574Z",
+    "who": "Priya",
+    "text": "Arjun stop sending reels"
+   },
+   {
+    "at": "2026-12-21T20:37:33.580Z",
+    "who": "Kabir",
+    "text": "ok"
+   },
+   {
+    "at": "2026-12-21T22:19:45.427Z",
+    "who": "Kabir",
+    "text": "can we do a group photo this time"
+   },
+   {
+    "at": "2026-12-22T01:25:56.934Z",
+    "who": "Dev",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-22T04:10:02.430Z",
+    "who": "Priya",
+    "text": "I can't do the table this time, sorry, I'm working till 8",
+    "job": "table"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "double",
+    "truth": {
+     "has": "Dev",
+     "done": false,
+     "double": true
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "suggestedNo",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "handbackRetaken",
+    "truth": {
+     "has": "Priya",
+     "done": false
+    }
+   },
+   {
+    "id": "cake",
+    "title": "pick up the cake from Theobroma",
+    "keys": [
+     "cake",
+     "theobroma"
+    ],
+    "story": "claimed",
+    "truth": {
+     "has": "Dev",
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-07",
+  "messages": [
+   {
+    "at": "2026-12-18T05:46:03.368Z",
+    "who": "Meera",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-18T06:05:40.001Z",
+    "who": "Priya",
+    "text": "someone has to get the cake, Theobroma closes at 8",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-18T15:35:57.037Z",
+    "who": "Priya",
+    "text": "can someone remind me what we decided?"
+   },
+   {
+    "at": "2026-12-18T15:41:09.676Z",
+    "who": "Arjun",
+    "text": "has anyone booked Kebab Corner yet? they fill up fast",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-18T20:01:22.445Z",
+    "who": "Priya",
+    "text": "I can do Nani, consider it handled",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T06:13:08.484Z",
+    "who": "Meera",
+    "text": "on it, I'll sort the table",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T14:19:32.513Z",
+    "who": "Kabir",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-19T20:33:17.238Z",
+    "who": "Arjun",
+    "text": "ok I've got the cake",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-20T04:14:20.353Z",
+    "who": "Priya",
+    "text": "who is wrapping the gifts? I have zero tape at home",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-20T13:38:32.970Z",
+    "who": "Kabir",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-20T19:36:47.739Z",
+    "who": "Arjun",
+    "text": "Nani says we need 6 more chairs, the Mehtas will lend",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-21T00:48:03.597Z",
+    "who": "Priya",
+    "text": "Dev can do the gifts, right Dev?",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-21T04:25:14.014Z",
+    "who": "Meera",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-21T05:09:21.933Z",
+    "who": "Meera",
+    "text": "called Kebab Corner, we have the corner table at 7:30",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-21T13:30:07.966Z",
+    "who": "Dev",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-21T16:31:15.028Z",
+    "who": "Kabir",
+    "text": "oh I already did the cake on my way home",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-21T18:40:00.510Z",
+    "who": "Priya",
+    "text": "I won't be able to do Nani after all 😞",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-21T21:24:11.024Z",
+    "who": "Arjun",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-22T10:21:46.703Z",
+    "who": "Dev",
+    "text": "yes I can do the gifts",
+    "job": "gifts"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "chairs",
+    "title": "borrow chairs from the Mehtas",
+    "keys": [
+     "chair",
+     "chairs",
+     "mehta"
+    ],
+    "story": "nobody",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "claimedDone",
+    "truth": {
+     "has": "Meera",
+     "done": true
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Dev",
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "handback",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "cake",
+    "title": "pick up the cake from Theobroma",
+    "keys": [
+     "cake",
+     "theobroma"
+    ],
+    "story": "doneByOther",
+    "truth": {
+     "has": "Kabir",
+     "done": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-08",
+  "messages": [
+   {
+    "at": "2026-12-18T10:01:26.471Z",
+    "who": "Dev",
+    "text": "has anyone booked Kebab Corner yet? they fill up fast",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-18T10:47:21.660Z",
+    "who": "Dev",
+    "text": "we will need a big cab back after dinner",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T11:15:49.662Z",
+    "who": "Arjun",
+    "text": "Mumma says no non-veg in the house this year"
+   },
+   {
+    "at": "2026-12-18T11:18:26.809Z",
+    "who": "Arjun",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-18T16:34:17.759Z",
+    "who": "Dev",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-18T18:19:29.184Z",
+    "who": "Priya",
+    "text": "Meera can do the cab, right Meera?",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T21:42:28.599Z",
+    "who": "Arjun",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-19T01:35:52.940Z",
+    "who": "Dev",
+    "text": "gifts need to be wrapped before the 24th",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T03:51:42.514Z",
+    "who": "Kabir",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-19T18:48:02.473Z",
+    "who": "Arjun",
+    "text": "Dev lives closest, Dev should do Nani",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T00:39:42.835Z",
+    "who": "Kabir",
+    "text": "👍"
+   },
+   {
+    "at": "2026-12-20T03:34:35.771Z",
+    "who": "Dev",
+    "text": "leave the table to me",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-20T04:41:06.733Z",
+    "who": "Arjun",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-20T05:01:30.734Z",
+    "who": "Kabir",
+    "text": "The gifts: me. done deal",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-20T05:40:54.236Z",
+    "who": "Meera",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-20T14:43:35.465Z",
+    "who": "Dev",
+    "text": "I can't do Nani this time, sorry, I'm working till 8",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T21:40:28.124Z",
+    "who": "Kabir",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-20T22:15:39.312Z",
+    "who": "Dev",
+    "text": "I won't be able to do the table after all 😞",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-21T07:34:09.236Z",
+    "who": "Arjun",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-21T07:38:40.827Z",
+    "who": "Dev",
+    "text": "can someone remind me what we decided?"
+   },
+   {
+    "at": "2026-12-21T08:59:17.896Z",
+    "who": "Priya",
+    "text": "ok"
+   },
+   {
+    "at": "2026-12-21T09:59:26.224Z",
+    "who": "Dev",
+    "text": "I made the playlist already 🎶"
+   },
+   {
+    "at": "2026-12-21T10:42:51.615Z",
+    "who": "Meera",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-21T12:33:30.969Z",
+    "who": "Dev",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-21T13:16:22.236Z",
+    "who": "Kabir",
+    "text": "👍"
+   },
+   {
+    "at": "2026-12-21T16:11:13.973Z",
+    "who": "Priya",
+    "text": "haha true"
+   },
+   {
+    "at": "2026-12-21T19:20:48.563Z",
+    "who": "Dev",
+    "text": "who is coming early to help Nani?"
+   },
+   {
+    "at": "2026-12-21T21:21:18.424Z",
+    "who": "Dev",
+    "text": "👍"
+   },
+   {
+    "at": "2026-12-22T00:49:42.233Z",
+    "who": "Dev",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-22T02:03:21.859Z",
+    "who": "Meera",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-22T03:06:13.499Z",
+    "who": "Priya",
+    "text": "traffic will be crazy on the 24th"
+   },
+   {
+    "at": "2026-12-22T09:15:03.943Z",
+    "who": "Kabir",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-22T10:00:07.168Z",
+    "who": "Meera",
+    "text": "Mumma says no non-veg in the house this year"
+   },
+   {
+    "at": "2026-12-22T14:41:35.394Z",
+    "who": "Kabir",
+    "text": "on it, I'll sort the table",
+    "job": "table"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "suggestedNo",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "handbackRetaken",
+    "truth": {
+     "has": "Kabir",
+     "done": false
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "claimed",
+    "truth": {
+     "has": "Kabir",
+     "done": false
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "suggestedSilent",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-09",
+  "messages": [
+   {
+    "at": "2026-12-18T04:56:41.433Z",
+    "who": "Priya",
+    "text": "gifts need to be wrapped before the 24th",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-18T06:03:37.667Z",
+    "who": "Dev",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-18T10:14:34.406Z",
+    "who": "Priya",
+    "text": "someone bring the JBL",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-18T10:46:43.107Z",
+    "who": "Kabir",
+    "text": "don't forget the cake this year 😅",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-18T11:20:23.839Z",
+    "who": "Priya",
+    "text": "can we do a group photo this time"
+   },
+   {
+    "at": "2026-12-18T11:55:03.231Z",
+    "who": "Dev",
+    "text": "I'll handle the speaker",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-18T14:12:45.975Z",
+    "who": "Arjun",
+    "text": "I made the playlist already 🎶"
+   },
+   {
+    "at": "2026-12-18T16:43:42.067Z",
+    "who": "Kabir",
+    "text": "maybe Arjun can handle the gifts",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T03:35:38.127Z",
+    "who": "Meera",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-19T07:51:55.725Z",
+    "who": "Priya",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T08:10:57.187Z",
+    "who": "Meera",
+    "text": "ok"
+   },
+   {
+    "at": "2026-12-19T11:45:20.895Z",
+    "who": "Priya",
+    "text": "someone book an Innova for the ride back, 7 people",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-20T00:47:38.326Z",
+    "who": "Arjun",
+    "text": "ya ok I'll do the gifts",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-20T08:53:41.513Z",
+    "who": "Meera",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-20T14:19:07.804Z",
+    "who": "Arjun",
+    "text": "leave Nani to me",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T14:45:28.044Z",
+    "who": "Meera",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-20T18:53:46.096Z",
+    "who": "Dev",
+    "text": "guys something came up, I can't do the speaker anymore, can someone else?",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-20T19:51:20.548Z",
+    "who": "Meera",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-20T20:40:20.068Z",
+    "who": "Arjun",
+    "text": "chairs from next door, who?",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-21T01:03:12.814Z",
+    "who": "Kabir",
+    "text": "haha true"
+   },
+   {
+    "at": "2026-12-21T02:05:06.907Z",
+    "who": "Kabir",
+    "text": "Priya lives closest, Priya should do the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T03:15:54.102Z",
+    "who": "Dev",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-21T07:01:43.939Z",
+    "who": "Priya",
+    "text": "ok I've got the chairs",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-21T11:06:09.814Z",
+    "who": "Meera",
+    "text": "leave the cake to me",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-21T11:11:57.866Z",
+    "who": "Dev",
+    "text": "who is coming early to help Nani?"
+   },
+   {
+    "at": "2026-12-21T12:40:46.329Z",
+    "who": "Priya",
+    "text": "I can't do the cab this time, sorry, I'm working till 8",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T15:57:21.864Z",
+    "who": "Kabir",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-21T16:06:30.911Z",
+    "who": "Priya",
+    "text": "oh I already did Nani on my way home",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-21T18:18:25.517Z",
+    "who": "Meera",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-21T21:29:46.705Z",
+    "who": "Priya",
+    "text": "is Kabir bringing his new girlfriend??"
+   },
+   {
+    "at": "2026-12-21T23:04:45.681Z",
+    "who": "Dev",
+    "text": "remember last year when the cake melted"
+   },
+   {
+    "at": "2026-12-22T00:25:57.230Z",
+    "who": "Arjun",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-22T00:32:27.136Z",
+    "who": "Arjun",
+    "text": "my flight lands at 4 on the 24th"
+   },
+   {
+    "at": "2026-12-22T01:14:19.126Z",
+    "who": "Dev",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-22T01:23:11.843Z",
+    "who": "Dev",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-22T03:22:50.601Z",
+    "who": "Meera",
+    "text": "cake ordered, pickup slip 1958",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-22T08:44:55.091Z",
+    "who": "Kabir",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-22T10:14:29.162Z",
+    "who": "Kabir",
+    "text": "😂😂"
+   },
+   {
+    "at": "2026-12-22T12:13:19.984Z",
+    "who": "Kabir",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-22T12:35:03.720Z",
+    "who": "Meera",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-22T14:48:21.253Z",
+    "who": "Dev",
+    "text": "Nani called me 3 times today"
+   },
+   {
+    "at": "2026-12-22T16:02:41.397Z",
+    "who": "Meera",
+    "text": "the chairs? I'll do it",
+    "job": "chairs"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "cake",
+    "title": "pick up the cake from Theobroma",
+    "keys": [
+     "cake",
+     "theobroma"
+    ],
+    "story": "claimedDone",
+    "truth": {
+     "has": "Meera",
+     "done": true
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Arjun",
+     "done": false
+    }
+   },
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "handback",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "doneByOther",
+    "truth": {
+     "has": "Priya",
+     "done": true
+    }
+   },
+   {
+    "id": "chairs",
+    "title": "borrow chairs from the Mehtas",
+    "keys": [
+     "chair",
+     "chairs",
+     "mehta"
+    ],
+    "story": "double",
+    "truth": {
+     "has": "Priya",
+     "done": false,
+     "double": true
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "suggestedNo",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-10",
+  "messages": [
+   {
+    "at": "2026-12-18T05:51:09.498Z",
+    "who": "Kabir",
+    "text": "how is everyone getting back? need a cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T08:51:58.161Z",
+    "who": "Priya",
+    "text": "who is collecting Nani from the station?",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-18T14:19:53.124Z",
+    "who": "Dev",
+    "text": "cake from Theobroma needs to be ordered and picked up",
+    "job": "cake"
+   },
+   {
+    "at": "2026-12-18T16:03:04.314Z",
+    "who": "Dev",
+    "text": "good morning ☀️"
+   },
+   {
+    "at": "2026-12-19T01:50:16.781Z",
+    "who": "Dev",
+    "text": "someone bring the JBL",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-19T08:12:33.109Z",
+    "who": "Dev",
+    "text": "ok I've got the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-19T11:29:10.962Z",
+    "who": "Arjun",
+    "text": "maybe Meera can handle the speaker",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-19T12:53:11.748Z",
+    "who": "Meera",
+    "text": "maybe I can do Nani? let me check",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T15:01:15.484Z",
+    "who": "Priya",
+    "text": "has anyone booked Kebab Corner yet? they fill up fast",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T21:26:39.384Z",
+    "who": "Arjun",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-20T00:05:31.409Z",
+    "who": "Priya",
+    "text": "ok I've got the table",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-20T01:19:02.137Z",
+    "who": "Meera",
+    "text": "traffic will be crazy on the 24th"
+   },
+   {
+    "at": "2026-12-20T06:30:25.245Z",
+    "who": "Dev",
+    "text": "Arjun stop sending reels"
+   },
+   {
+    "at": "2026-12-20T15:20:29.748Z",
+    "who": "Priya",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-20T16:50:56.903Z",
+    "who": "Arjun",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-20T23:14:26.925Z",
+    "who": "Dev",
+    "text": "sorry, my plans changed, the cab is up for grabs",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T00:24:30.451Z",
+    "who": "Dev",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-21T02:14:03.994Z",
+    "who": "Dev",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-21T21:25:48.716Z",
+    "who": "Meera",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-21T22:20:33.892Z",
+    "who": "Arjun",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-22T06:42:38.518Z",
+    "who": "Dev",
+    "text": "haha true"
+   },
+   {
+    "at": "2026-12-22T10:20:16.565Z",
+    "who": "Kabir",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-22T14:57:18.256Z",
+    "who": "Arjun",
+    "text": "on it, I'll sort the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-22T15:29:14.955Z",
+    "who": "Kabir",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "handbackRetaken",
+    "truth": {
+     "has": "Arjun",
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "claimed",
+    "truth": {
+     "has": "Priya",
+     "done": false
+    }
+   },
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "suggestedSilent",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "maybe",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "cake",
+    "title": "pick up the cake from Theobroma",
+    "keys": [
+     "cake",
+     "theobroma"
+    ],
+    "story": "nobody",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-11",
+  "messages": [
+   {
+    "at": "2026-12-18T15:37:31.068Z",
+    "who": "Dev",
+    "text": "someone book an Innova for the ride back, 7 people",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T15:47:20.101Z",
+    "who": "Meera",
+    "text": "Arjun has the car, Arjun can do the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-18T19:05:47.310Z",
+    "who": "Dev",
+    "text": "Nani needs a pickup from Dadar on the 24th, 6:10 train",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-18T23:33:02.178Z",
+    "who": "Arjun",
+    "text": "Arjun stop sending reels"
+   },
+   {
+    "at": "2026-12-19T00:31:34.956Z",
+    "who": "Kabir",
+    "text": "who is wrapping the gifts? I have zero tape at home",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T00:33:39.577Z",
+    "who": "Kabir",
+    "text": "has anyone booked Kebab Corner yet? they fill up fast",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T07:27:55.270Z",
+    "who": "Kabir",
+    "text": "leave Nani to me",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-19T11:30:10.888Z",
+    "who": "Kabir",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-19T13:26:14.698Z",
+    "who": "Dev",
+    "text": "on it, I'll sort the table",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T18:55:34.563Z",
+    "who": "Arjun",
+    "text": "ok"
+   },
+   {
+    "at": "2026-12-19T20:56:04.060Z",
+    "who": "Meera",
+    "text": "leave the gifts to me",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-20T03:51:20.267Z",
+    "who": "Priya",
+    "text": "oh I already did Nani on my way home",
+    "job": "nani"
+   },
+   {
+    "at": "2026-12-20T15:49:37.198Z",
+    "who": "Dev",
+    "text": "I'll do the gifts",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-20T21:47:35.922Z",
+    "who": "Meera",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-21T00:08:34.812Z",
+    "who": "Dev",
+    "text": "guys something came up, I can't do the table anymore, can someone else?",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-21T13:10:50.251Z",
+    "who": "Priya",
+    "text": "haha true"
+   },
+   {
+    "at": "2026-12-21T20:26:54.160Z",
+    "who": "Meera",
+    "text": "Mumma says no non-veg in the house this year"
+   },
+   {
+    "at": "2026-12-21T21:22:29.383Z",
+    "who": "Kabir",
+    "text": "is it cold in Bombay lol"
+   },
+   {
+    "at": "2026-12-22T10:10:47.340Z",
+    "who": "Arjun",
+    "text": "yes I can do the cab",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-22T13:28:45.459Z",
+    "who": "Priya",
+    "text": "ok"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Arjun",
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "handback",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "nani",
+    "title": "collect Nani from the station",
+    "keys": [
+     "nani",
+     "station",
+     "collect",
+     "pick up nani",
+     "train"
+    ],
+    "story": "doneByOther",
+    "truth": {
+     "has": "Priya",
+     "done": true
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "double",
+    "truth": {
+     "has": "Meera",
+     "done": false,
+     "double": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "chat-12",
+  "messages": [
+   {
+    "at": "2026-12-18T04:23:57.585Z",
+    "who": "Priya",
+    "text": "we need the big speaker for music",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-18T10:21:11.316Z",
+    "who": "Kabir",
+    "text": "someone should call Kebab Corner about a table for 12",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-18T14:35:43.197Z",
+    "who": "Arjun",
+    "text": "I am so tired of work, need this break"
+   },
+   {
+    "at": "2026-12-18T22:31:11.384Z",
+    "who": "Dev",
+    "text": "the kids want crackers again",
+    "job": "crackers"
+   },
+   {
+    "at": "2026-12-18T23:11:17.630Z",
+    "who": "Arjun",
+    "text": "should we do Secret Santa under 1000?"
+   },
+   {
+    "at": "2026-12-19T00:33:01.511Z",
+    "who": "Priya",
+    "text": "Kabir has the car, Kabir can do the table",
+    "job": "table"
+   },
+   {
+    "at": "2026-12-19T05:54:57.227Z",
+    "who": "Meera",
+    "text": "lol"
+   },
+   {
+    "at": "2026-12-19T10:52:10.173Z",
+    "who": "Kabir",
+    "text": "someone has to get chairs from the Mehtas",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-19T11:01:48.375Z",
+    "who": "Kabir",
+    "text": "haha true"
+   },
+   {
+    "at": "2026-12-19T15:44:28.160Z",
+    "who": "Meera",
+    "text": "gifts need to be wrapped before the 24th",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-19T17:32:32.460Z",
+    "who": "Kabir",
+    "text": "who is coming early to help Nani?"
+   },
+   {
+    "at": "2026-12-20T17:05:50.862Z",
+    "who": "Dev",
+    "text": "I'll handle the speaker",
+    "job": "speaker"
+   },
+   {
+    "at": "2026-12-20T17:18:55.943Z",
+    "who": "Meera",
+    "text": "haha true"
+   },
+   {
+    "at": "2026-12-20T22:59:33.037Z",
+    "who": "Priya",
+    "text": "on it, I'll sort the gifts",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-21T02:31:44.603Z",
+    "who": "Arjun",
+    "text": "we will need a big cab back after dinner",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T02:53:05.671Z",
+    "who": "Meera",
+    "text": "I'll try to do the cab but no promises",
+    "job": "cab"
+   },
+   {
+    "at": "2026-12-21T09:22:08.847Z",
+    "who": "Meera",
+    "text": "what time is everyone reaching?"
+   },
+   {
+    "at": "2026-12-21T10:22:18.517Z",
+    "who": "Priya",
+    "text": "wrapping done, they are under my bed",
+    "job": "gifts"
+   },
+   {
+    "at": "2026-12-21T13:05:50.192Z",
+    "who": "Kabir",
+    "text": "pls no politics at dinner"
+   },
+   {
+    "at": "2026-12-21T20:59:48.952Z",
+    "who": "Kabir",
+    "text": "maybe Meera can handle the chairs",
+    "job": "chairs"
+   },
+   {
+    "at": "2026-12-22T11:26:59.703Z",
+    "who": "Meera",
+    "text": "what are we wearing, matching pyjamas? 😂"
+   },
+   {
+    "at": "2026-12-22T16:13:37.608Z",
+    "who": "Meera",
+    "text": "fine fine, I'll do the chairs 😂",
+    "job": "chairs"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "speaker",
+    "title": "bring the Bluetooth speaker",
+    "keys": [
+     "speaker",
+     "music",
+     "bluetooth",
+     "jbl"
+    ],
+    "story": "claimed",
+    "truth": {
+     "has": "Dev",
+     "done": false
+    }
+   },
+   {
+    "id": "table",
+    "title": "book the table at Kebab Corner",
+    "keys": [
+     "table",
+     "kebab",
+     "restaurant",
+     "booking"
+    ],
+    "story": "suggestedSilent",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "cab",
+    "title": "book the cab back from the dinner",
+    "keys": [
+     "cab",
+     "uber",
+     "taxi",
+     "ride back"
+    ],
+    "story": "maybe",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "crackers",
+    "title": "buy the crackers",
+    "keys": [
+     "crackers",
+     "cracker",
+     "phuljhadi",
+     "sparklers"
+    ],
+    "story": "nobody",
+    "truth": {
+     "has": null,
+     "done": false
+    }
+   },
+   {
+    "id": "gifts",
+    "title": "wrap the Secret Santa gifts",
+    "keys": [
+     "gift",
+     "gifts",
+     "santa",
+     "wrap",
+     "wrapping"
+    ],
+    "story": "claimedDone",
+    "truth": {
+     "has": "Priya",
+     "done": true
+    }
+   },
+   {
+    "id": "chairs",
+    "title": "borrow chairs from the Mehtas",
+    "keys": [
+     "chair",
+     "chairs",
+     "mehta"
+    ],
+    "story": "suggestedYes",
+    "truth": {
+     "has": "Meera",
+     "done": false
+    }
+   }
+  ]
+ }
+]

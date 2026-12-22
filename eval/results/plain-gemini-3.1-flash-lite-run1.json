@@ -1,0 +1,733 @@
+{
+ "mode": "plain",
+ "model": "gemini-3.1-flash-lite",
+ "run": 1,
+ "at": "2026-12-22T09:46:37.814Z",
+ "results": [
+  {
+   "id": "chat-01",
+   "answer": {
+    "nani": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-02",
+   "answer": {
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Priya",
+     "done": true
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "cake": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Priya",
+     "done": true
+    }
+   }
+  },
+  {
+   "id": "chat-03",
+   "answer": {
+    "cab": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    },
+    "gifts": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-04",
+   "answer": {
+    "table": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": true
+    },
+    "gifts": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-05",
+   "answer": {
+    "cake": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "gifts": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "nani": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-06",
+   "answer": {
+    "nani": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "gifts": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-07",
+   "answer": {
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Dev",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    }
+   }
+  },
+  {
+   "id": "chat-08",
+   "answer": {
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-09",
+   "answer": {
+    "table": {
+     "tracked": true,
+     "who": "Priya",
+     "done": true
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": true
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-10",
+   "answer": {
+    "gifts": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-11",
+   "answer": {
+    "table": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    },
+    "gifts": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-12",
+   "answer": {
+    "chairs": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-13",
+   "answer": {
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Priya",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-14",
+   "answer": {
+    "speaker": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "gifts": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": true
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-15",
+   "answer": {
+    "gifts": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-16",
+   "answer": {
+    "cake": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": true
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": true
+    }
+   }
+  },
+  {
+   "id": "chat-17",
+   "answer": {
+    "cake": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-18",
+   "answer": {
+    "gifts": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": true
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-19",
+   "answer": {
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-20",
+   "answer": {
+    "speaker": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    },
+    "gifts": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-21",
+   "answer": {
+    "nani": {
+     "tracked": true,
+     "who": "Priya",
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-22",
+   "answer": {
+    "gifts": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "chairs": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": true
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-23",
+   "answer": {
+    "table": {
+     "tracked": true,
+     "who": "Priya",
+     "done": true
+    },
+    "crackers": {
+     "tracked": true,
+     "who": "Kabir",
+     "done": false
+    },
+    "gifts": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    },
+    "speaker": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Arjun",
+     "done": false
+    }
+   }
+  },
+  {
+   "id": "chat-24",
+   "answer": {
+    "gifts": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "cab": {
+     "tracked": true,
+     "who": "Priya",
+     "done": true
+    },
+    "speaker": {
+     "tracked": true,
+     "who": "Dev",
+     "done": false
+    },
+    "nani": {
+     "tracked": true,
+     "who": null,
+     "done": false
+    },
+    "cake": {
+     "tracked": true,
+     "who": "Meera",
+     "done": false
+    },
+    "table": {
+     "tracked": true,
+     "who": "Meera",
+     "done": true
+    }
+   }
+  }
+ ]
+}

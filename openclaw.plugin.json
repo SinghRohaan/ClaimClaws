@@ -1,0 +1,33 @@
+{
+  "id": "claim-claws",
+  "name": "Claim Claws",
+  "description": "Every job in the group chat gets exactly one person who said they would do it.",
+  "version": "0.1.0",
+  "categories": ["productivity"],
+  "activation": { "onStartup": true },
+  "contracts": { "tools": ["dibs_need", "dibs_take", "dibs_suggest", "dibs_cant", "dibs_done", "dibs_board"] },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "variant": { "type": "string", "enum": ["dibs", "plain"] },
+      "people": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "name", "telegram"],
+          "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "telegram": { "type": "string", "description": "Telegram user id" } }
+        }
+      },
+      "group": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": { "id": { "type": "string", "description": "Telegram group chat id" }, "title": { "type": "string" } }
+      },
+      "timeZone": { "type": "string" },
+      "eventAt": { "type": "string", "description": "When the big day is, \"YYYY-MM-DD HH:MM\" local time. Jobs with no date are due then." },
+      "eventName": { "type": "string" }
+    }
+  }
+}

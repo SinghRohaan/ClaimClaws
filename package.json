@@ -1,0 +1,10 @@
+{
+  "name": "claim-claws",
+  "version": "0.1.0",
+  "description": "An OpenClaw plugin for group chats: every job gets exactly one person who said they would do it.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=24.16" },
+  "openclaw": { "extensions": ["./index.js"], "compat": { "pluginApi": ">=2026.12.14", "minGatewayVersion": "2026.12.14" } }
+}
