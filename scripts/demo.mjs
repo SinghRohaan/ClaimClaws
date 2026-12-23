@@ -33,30 +33,30 @@ async function clock(iso, wait = 6000) { cue('clock', iso); await post('/api/clo
 
 const SCRIPT = async () => {
   await clock('2026-12-18T20:10:00+05:30', 1500);
-  await caption('Five cousins plan Christmas Eve dinner at Nani’s. Claim Claws 🦞 is in their Telegram group, through OpenClaw.');
+  await caption('Five cousins plan Christmas Eve dinner at Grandma’s. Claim Claws 🦞 is in their Telegram group, through OpenClaw.');
   await sleep(4000);
-  await say('arjun', "Nani's train gets in at 6:10 on the 24th, someone has to pick her up", { expect: 0 });
+  await say('arjun', "Grandma's train gets in at 6:10 on the 24th, someone has to pick her up", { expect: 0 });
   await caption('Claim Claws quietly puts every job on the list. Nobody has it yet.');
   await sleep(3000);
   await say('priya', "I'll book Kebab Corner for 12");
-  await caption('“I’ll book it” from Priya: Priya has dibs.');
+  await caption('“I’ll book it” from Emma: Emma has dibs.');
   await say('meera', "I'll book the table too, I know the owner");
   await caption('A second “I’ll do it” is told who already has it, instead of two bookings (or none).');
   await sleep(2500);
-  await say('kabir', 'Dev can pick up Nani, he has the car', { expect: 2 });
-  await caption('Naming someone else doesn’t make it theirs. Claim Claws asks Dev privately; the job stays open.');
+  await say('kabir', 'Ben can pick up Grandma, he has the car', { expect: 2 });
+  await caption('Naming someone else doesn’t make it theirs. Claim Claws asks Ben privately; the job stays open.');
   await sleep(2500);
-  await say('meera', 'someone should get the cake from Theobroma, they close at 8', { expect: 0 });
+  await say('meera', 'someone should get the cake from Rosie’s Bakery, they close at 8', { expect: 0 });
   await say('kabir', 'I can probably get the cake if work finishes early', { expect: 0 });
   await caption('“Probably” is not a yes. The cake stays open.');
   await sleep(3500);
 
-  await caption('Next morning. Dev never answered.');
+  await caption('Next morning. Ben never answered.');
   await clock('2026-12-19T09:05:00+05:30', 9000);
-  await caption('Claim Claws asks Dev again, and posts one short morning note while anything is unsorted.');
+  await caption('Claim Claws asks Ben again, and posts one short morning note while anything is unsorted.');
   await sleep(4000);
-  await say('dev', 'sorry was asleep 😅 yes I’ll get Nani', { where: 'dm', expect: 1 });
-  await caption('Dev says yes in private. Now Dev has dibs, and the group can see it.');
+  await say('dev', 'sorry was asleep 😅 yes I’ll get Grandma', { where: 'dm', expect: 1 });
+  await caption('Ben says yes in private. Now Ben has dibs, and the group can see it.');
   await sleep(3000);
 
   await caption('Tuesday evening. Plans change.');
@@ -75,7 +75,7 @@ const SCRIPT = async () => {
 
   await caption('Wednesday night: 20 hours before dinner.');
   await clock('2026-12-23T23:05:00+05:30', 8000);
-  await caption('Arjun gets a private last call about the table.');
+  await caption('Tom gets a private last call about the table.');
   await sleep(4500);
   await say('arjun', 'booked! Kebab Corner 7:30, table for 12, ref KC-4471');
   await caption('Done, with the booking reference kept, so nobody books it again.');

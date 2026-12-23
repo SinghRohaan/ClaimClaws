@@ -151,7 +151,7 @@
       <div style="line-height:1.1"><div style="font-size:14px;color:var(--muted);font-weight:600">Time in the chat</div><div id="sclock" style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums"></div></div>
     </div>
     <div class="card pane" id="chatPane" style="left:140px;top:200px;width:900px;height:745px">
-      <div class="paneHead"><div class="av bot" id="chatAv" style="width:44px;height:44px"></div><div><b>Christmas at Nani's 🎄</b><small>Telegram group · Priya, Arjun, Meera, Dev, Kabir + Claim Claws</small></div></div>
+      <div class="paneHead"><div class="av bot" id="chatAv" style="width:44px;height:44px"></div><div><b>Christmas at Grandma's 🎄</b><small>Telegram group · Emma, Tom, Lucy, Ben, Sam + Claim Claws</small></div></div>
       <div class="sfeed" id="sfeed"></div>
     </div>
     <div class="card pane" id="boardPane" style="left:1090px;top:200px;width:690px;height:495px">
@@ -160,7 +160,7 @@
       <div id="sboard" style="padding:12px 26px;display:flex;flex-direction:column;gap:12px"></div>
     </div>
     <div class="card pane" id="dmPane" style="left:1090px;top:715px;width:690px;height:230px">
-      <div class="paneHead" style="padding:16px 24px"><div class="av" style="background:#ef6c00;width:40px;height:40px;font-size:18px">D</div><div><b>Dev ↔ Claim Claws</b><small>Private chat · only Dev sees this</small></div><svg style="margin-left:auto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a94a3" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div class="paneHead" style="padding:16px 24px"><div class="av" style="background:#ef6c00;width:40px;height:40px;font-size:18px">D</div><div><b>Ben ↔ Claim Claws</b><small>Private chat · only Ben sees this</small></div><svg style="margin-left:auto" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a94a3" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
       <div class="sfeed" id="dmfeed" style="padding:14px 24px"></div>
     </div>
   </div>
@@ -208,7 +208,7 @@
 {
 // ---------- data ----------
 const CLAW = (fill) => `<svg viewBox="0 0 40 40" width="100%" height="100%"><g transform="translate(.5 1.2)" fill="${fill}"><path d="M10.5 31.5c-2.6-2.8-2.4-7.6.6-11.4 2.6-3.3 6.6-5.3 10.6-5.7-2.4 1.8-4 4.4-4.2 7.1 2.8-1.7 6.2-2.4 9.6-1.9 1.3.2 2.5.6 3.6 1.2-1.6 4.4-5.3 8.4-10 10.4-3.8 1.6-7.7 1.6-10.2.3Z"/><path d="M19.6 13.6c.6-3.6 3.4-6.8 7.2-7.9 1.4-.4 2.8-.5 4.2-.3-.4 3.3-2.6 6.3-5.8 7.6-1.8.7-3.7.9-5.6.6Z"/></g></svg>`;
-const P = { priya: ['Priya', '#c2185b'], arjun: ['Arjun', '#1565c0'], meera: ['Meera', '#2e7d32'], dev: ['Dev', '#ef6c00'], kabir: ['Kabir', '#6a1b9a'], bot: ['Claim Claws', ''] };
+const P = { priya: ['Emma', '#c2185b'], arjun: ['Tom', '#1565c0'], meera: ['Lucy', '#2e7d32'], dev: ['Ben', '#ef6c00'], kabir: ['Sam', '#6a1b9a'], bot: ['Claim Claws', ''] };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const av = (id) => id === 'bot' ? `<div class="av bot">${CLAW('#fff')}</div>` : `<div class="av" style="background:${P[id][1]}">${P[id][0][0]}</div>`;
 const bubble = (id, text, at = '', small = false) => `<div class="row${id === 'bot' ? ' bot' : ''}">${small && id !== 'bot' ? '' : av(id)}<div class="msg">${small && id !== 'bot' ? '' : `<div class="who" style="${id === 'bot' ? '' : `color:${P[id][1]}`}">${P[id][0]}</div>`}<span class="body">${esc(text)}</span>${at ? `<span class="at">${at}</span>` : ''}</div></div>`;
@@ -231,7 +231,7 @@ window.DURATION = acc; window.START = start;
 const FADE = .45;
 
 // ---------- scene 1 ----------
-const hook = [['arjun', "Nani's train gets in at 6:10 on the 24th. Who's picking her up? 🚉"]];
+const hook = [['arjun', "Grandma's train gets in at 6:10 on the 24th. Who's picking her up? 🚉"]];
 $('hookChat').innerHTML = hook.map(([id, t]) => bubble(id, t)).join('') + '<div class="row" id="typing"><div class="av" style="background:#d0d5dd">?</div><div class="msg" style="padding:22px 28px"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div></div>';
 function s1(t) {
   const rows = [...$('hookChat').children];
@@ -246,7 +246,7 @@ function s1(t) {
 
 // ---------- scene 2 ----------
 const prob = [
-  ['kabir', 'Dev can pick up Nani, he has the car', 'Dev never said yes'],
+  ['kabir', 'Ben can pick up Grandma, he has the car', 'Ben never said yes'],
   ['kabir', 'I can probably get the cake', 'Heard as a promise'],
   ['priya', "something came up, can't do the table 😞", 'Lost at message 140'],
 ];
@@ -271,51 +271,51 @@ function s3(t) {
 
 // ---------- scene 4: the app ----------
 const G = [ // group messages: [time in scene, who, text, clock]
-  [0.8, 'arjun', "Nani's train gets in at 6:10 on the 24th, someone has to pick her up", '20:10'],
+  [0.8, 'arjun', "Grandma's train gets in at 6:10 on the 24th, someone has to pick her up", '20:10'],
   [1.8, 'priya', "I'll book Kebab Corner for 12", '20:10'],
-  [2.9, 'bot', 'Priya has dibs on #2 book Kebab Corner for 12 (by Thu 24 Dec, 7pm).', '20:11'],
+  [2.9, 'bot', 'Emma has dibs on #2 book Kebab Corner for 12 (by Thu 24 Dec, 7pm).', '20:11'],
   [5.8, 'meera', "I'll book the table too, I know the owner", '20:11'],
-  [6.9, 'bot', 'Priya already has dibs on #2 book Kebab Corner for 12 (since Fri 18 Dec, 8:10pm). Meera, nothing for you to do here unless Priya hands it back.', '20:11'],
-  [10.6, 'kabir', 'Dev can pick up Nani, he has the car', '20:11'],
-  [11.8, 'bot', 'Asked Dev privately about #1 pick up Nani from train station. Until Dev says yes, nobody has dibs on it.', '20:12'],
-  [17.6, 'bot', 'Dev said yes: Dev has dibs on #1 pick up Nani from train station.', '09:10'],
-  [19.8, 'meera', 'someone should get the cake from Theobroma, they close at 8', '09:12'],
+  [6.9, 'bot', 'Emma already has dibs on #2 book Kebab Corner for 12 (since Fri 18 Dec, 8:10pm). Lucy, nothing for you to do here unless Emma hands it back.', '20:11'],
+  [10.6, 'kabir', 'Ben can pick up Grandma, he has the car', '20:11'],
+  [11.8, 'bot', 'Asked Ben privately about #1 pick up Grandma from the train station. Until Ben says yes, nobody has dibs on it.', '20:12'],
+  [17.6, 'bot', 'Ben said yes: Ben has dibs on #1 pick up Grandma from the train station.', '09:10'],
+  [19.8, 'meera', 'someone should get the cake from Rosie’s Bakery, they close at 8', '09:12'],
   [20.8, 'kabir', 'I can probably get the cake if work finishes early', '09:13'],
   [25.3, 'priya', "guys something came up, I can't do the table anymore 😞", '19:30'],
-  [26.3, 'bot', "Priya can't do #2 book Kebab Corner for 12 any more, so nobody has dibs on it (needed by Thu 24 Dec, 7pm). Who can take it? Reply \"dibs\".", '19:30'],
+  [26.3, 'bot', "Emma can't do #2 book Kebab Corner for 12 any more, so nobody has dibs on it (needed by Thu 24 Dec, 7pm). Who can take it? Reply \"dibs\".", '19:30'],
   [27.8, 'arjun', "dibs, I'll call them tonight", '19:31'],
-  [28.5, 'bot', 'Arjun has dibs on #2 book Kebab Corner for 12 (by Thu 24 Dec, 7pm).', '19:31'],
-  [31.0, 'bot', '❗ Nobody has dibs on #3 get cake from Theobroma, and it\'s needed by Thu 24 Dec, 8pm. Reply "dibs" to take it.', '09:00'],
+  [28.5, 'bot', 'Tom has dibs on #2 book Kebab Corner for 12 (by Thu 24 Dec, 7pm).', '19:31'],
+  [31.0, 'bot', '❗ Nobody has dibs on #3 get the cake from Rosie’s Bakery, and it\'s needed by Thu 24 Dec, 8pm. Reply "dibs" to take it.', '09:00'],
   [33.4, 'kabir', "ok fine I'll get the cake 🎂", '09:02'],
-  [34.2, 'bot', 'Kabir has dibs on #3 get cake from Theobroma (by Thu 24 Dec, 8pm).', '09:02'],
+  [34.2, 'bot', 'Sam has dibs on #3 get the cake from Rosie’s Bakery (by Thu 24 Dec, 8pm).', '09:02'],
 ];
 const D = { // private messages
-  dev: [[12.5, 'bot', 'Kabir suggested you for #1 pick up Nani from train station (by Thu 24 Dec, 6:10pm). Is it yours? Reply "dibs" to take it, or "can\'t".', '20:12'], [16.9, 'dev', "sorry was asleep 😅 yes I'll get Nani", '09:10']],
+  dev: [[12.5, 'bot', 'Sam suggested you for #1 pick up Grandma from the train station (by Thu 24 Dec, 6:10pm). Is it yours? Reply "dibs" to take it, or "can\'t".', '20:12'], [16.9, 'dev', "sorry was asleep 😅 yes I'll get Grandma", '09:10']],
 };
 const CLOCKS = [[0, 'Fri 18 Dec, 20:10'], [16.3, 'Sat 19 Dec, 09:10'], [24.9, 'Tue 22 Dec, 19:30'], [30.4, 'Wed 23 Dec, 09:00']];
-const NANI = 'pick up Nani from train station', TABLE = 'book Kebab Corner for 12', CAKE = 'get cake from Theobroma';
+const NANI = 'pick up Grandma from the train station', TABLE = 'book Kebab Corner for 12', CAKE = 'get the cake from Rosie’s Bakery';
 const B = [ // board states over time: [time, tasks]
   [0, []],
   [1.3, [['open', 1, NANI, 'Nobody has dibs', 'due Thu 24 Dec, 18:10']]],
-  [2.9, [['open', 1, NANI, 'Nobody has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
-  [11.8, [['open', 1, NANI, 'Nobody has dibs', 'asked Dev · due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
-  [17.6, [['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
-  [20.3, [['open', 3, CAKE, 'Nobody has dibs', 'due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
-  [21.3, [['open', 3, CAKE, 'Nobody has dibs', 'maybe Kabir · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Priya has dibs', 'due Thu 24 Dec, 19:00']]],
-  [26.3, [['open', 2, TABLE, 'Nobody has dibs', 'due Thu 24 Dec, 19:00'], ['open', 3, CAKE, 'Nobody has dibs', 'maybe Kabir · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10']]],
-  [28.5, [['open', 3, CAKE, 'Nobody has dibs', 'maybe Kabir · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Arjun has dibs', 'due Thu 24 Dec, 19:00']]],
-  [34.2, [['mine', 1, NANI, 'Dev has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Arjun has dibs', 'due Thu 24 Dec, 19:00'], ['mine', 3, CAKE, 'Kabir has dibs', 'due Thu 24 Dec, 20:00']]],
+  [2.9, [['open', 1, NANI, 'Nobody has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Emma has dibs', 'due Thu 24 Dec, 19:00']]],
+  [11.8, [['open', 1, NANI, 'Nobody has dibs', 'asked Ben · due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Emma has dibs', 'due Thu 24 Dec, 19:00']]],
+  [17.6, [['mine', 1, NANI, 'Ben has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Emma has dibs', 'due Thu 24 Dec, 19:00']]],
+  [20.3, [['open', 3, CAKE, 'Nobody has dibs', 'due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Ben has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Emma has dibs', 'due Thu 24 Dec, 19:00']]],
+  [21.3, [['open', 3, CAKE, 'Nobody has dibs', 'maybe Sam · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Ben has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Emma has dibs', 'due Thu 24 Dec, 19:00']]],
+  [26.3, [['open', 2, TABLE, 'Nobody has dibs', 'due Thu 24 Dec, 19:00'], ['open', 3, CAKE, 'Nobody has dibs', 'maybe Sam · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Ben has dibs', 'due Thu 24 Dec, 18:10']]],
+  [28.5, [['open', 3, CAKE, 'Nobody has dibs', 'maybe Sam · due Thu 24 Dec, 20:00'], ['mine', 1, NANI, 'Ben has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Tom has dibs', 'due Thu 24 Dec, 19:00']]],
+  [34.2, [['mine', 1, NANI, 'Ben has dibs', 'due Thu 24 Dec, 18:10'], ['mine', 2, TABLE, 'Tom has dibs', 'due Thu 24 Dec, 19:00'], ['mine', 3, CAKE, 'Sam has dibs', 'due Thu 24 Dec, 20:00']]],
 ];
-// scene 4 runs on a fixed stage: chat left, board right, Dev's private chat slides in. No camera moves.
+// scene 4 runs on a fixed stage: chat left, board right, Ben's private chat slides in. No camera moves.
 $('chatAv').innerHTML = `<div style="width:28px;height:28px">${CLAW('#fff')}</div>`;
 $('sfeed').innerHTML = G.map(([, id, text, at]) => bubble(id, text, at)).join('');
 $('dmfeed').innerHTML = D.dev.map(([, w, text, at]) => bubble(w, text, at, true)).join('');
 const sRows = [...$('sfeed').children]; const dRows = [...$('dmfeed').children];
 const FEAT = [ // [from, to, kicker, headline]
-  [0, 1.7, 'Christmas at Nani’s', 'Five cousins. One group chat.'],
+  [0, 1.7, 'Christmas at Grandma’s', 'Five cousins. One group chat.'],
   [1.7, 5.6, 'Claims', 'Say it, and it’s yours.'],
   [5.6, 10.4, 'Already taken', 'No double bookings.'],
-  [10.4, 19.6, 'Volunteered?', 'Only Dev can say yes for Dev.'],
+  [10.4, 19.6, 'Volunteered?', 'Only Ben can say yes for Ben.'],
   [19.6, 24.8, 'Maybes', '“Probably” isn’t a yes.'],
   [24.8, 30.2, 'Plans change', 'Dropped jobs go back to the group.'],
   [30.2, 37.5, 'Reminders', 'The clock does the nagging.'],

@@ -1,13 +1,13 @@
 {
-  "eventName": "Christmas Eve dinner at Nani's",
+  "eventName": "Christmas Eve dinner at Grandma's",
   "eventAt": "2026-12-24 19:00",
   "timeZone": "Asia/Kolkata",
-  "group": { "id": -1001900000001, "title": "Christmas at Nani's 🎄" },
+  "group": { "id": -1001900000001, "title": "Christmas at Grandma's 🎄" },
   "people": [
-    { "id": "priya", "name": "Priya", "colour": "#c2185b" },
-    { "id": "arjun", "name": "Arjun", "colour": "#1565c0" },
-    { "id": "meera", "name": "Meera", "colour": "#2e7d32" },
-    { "id": "dev", "name": "Dev", "colour": "#ef6c00" },
-    { "id": "kabir", "name": "Kabir", "colour": "#6a1b9a" }
+    { "id": "priya", "name": "Emma", "colour": "#c2185b" },
+    { "id": "arjun", "name": "Tom", "colour": "#1565c0" },
+    { "id": "meera", "name": "Lucy", "colour": "#2e7d32" },
+    { "id": "dev", "name": "Ben", "colour": "#ef6c00" },
+    { "id": "kabir", "name": "Sam", "colour": "#6a1b9a" }
   ]
 }

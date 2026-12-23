@@ -36,7 +36,7 @@
 
 ## 😩 The problem
 
-<p align="center"><img src="docs/img/problem.jpg" alt="Three ways jobs get lost: Dev never said yes, a probably heard as a promise, a change of plans lost at message 140" width="100%"></p>
+<p align="center"><img src="docs/img/problem.jpg" alt="Three ways jobs get lost: Ben never said yes, a probably heard as a promise, a change of plans lost at message 140" width="100%"></p>
 
 Psychologists call it *diffusion of responsibility*: the more people who could do something, the more each assumes someone else will. Asking an AI "who's doing what?" at the end doesn't fix it, because the AI makes the same assumptions ([see the results](#-results)).
 
@@ -45,9 +45,9 @@ Psychologists call it *diffusion of responsibility*: the more people who could d
 
 | What people write | What everyone assumes | What is true |
 |---|---|---|
-| "Dev can pick up Nani" | Dev is picking up Nani | Dev never answered |
+| "Ben can pick up Grandma" | Ben is picking up Grandma | Ben never answered |
 | "I can probably get the cake" | The cake is sorted | Nobody said yes |
-| "I'll book the table" … then Meera: "I'll book it too" | Booked | Booked twice, or each thinks the other did |
+| "I'll book the table" … then Lucy: "I'll book it too" | Booked | Booked twice, or each thinks the other did |
 | "Something came up, can't do the table" (message 140 of 200) | Still booked | Nobody has it |
 | "Someone should book a cab back" | Someone will | Nobody will |
 
@@ -57,16 +57,16 @@ Psychologists call it *diffusion of responsibility*: the more people who could d
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/img/f-claim.jpg" alt="Priya says she'll book the table, and she has dibs"><br><b>Say it, and it's yours.</b> Only the person writing can take a job. OpenClaw says who sent the message; the text can't change that.</td>
-<td width="50%" valign="top"><img src="docs/img/f-double.jpg" alt="Meera offers too and is told Priya already has it"><br><b>No double bookings.</b> A second "I'll do it" is told who already has it, and since when.</td>
+<td width="50%" valign="top"><img src="docs/img/f-claim.jpg" alt="Emma says she'll book the table, and she has dibs"><br><b>Say it, and it's yours.</b> Only the person writing can take a job. OpenClaw says who sent the message; the text can't change that.</td>
+<td width="50%" valign="top"><img src="docs/img/f-double.jpg" alt="Lucy offers too and is told Emma already has it"><br><b>No double bookings.</b> A second "I'll do it" is told who already has it, and since when.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/img/f-ask.jpg" alt="Kabir volunteers Dev; Claim Claws asks Dev privately, and Dev says yes"><br><b>Only Dev can say yes for Dev.</b> Naming someone sends them a private question. Until they answer, the job is nobody's.</td>
-<td valign="top"><img src="docs/img/f-maybe.jpg" alt="Kabir can probably get the cake; the cake stays open"><br><b>"Probably" isn't a yes.</b> Maybes are noted next to the job, which stays open.</td>
+<td valign="top"><img src="docs/img/f-ask.jpg" alt="Sam volunteers Ben; Claim Claws asks Ben privately, and Ben says yes"><br><b>Only Ben can say yes for Ben.</b> Naming someone sends them a private question. Until they answer, the job is nobody's.</td>
+<td valign="top"><img src="docs/img/f-maybe.jpg" alt="Sam can probably get the cake; the cake stays open"><br><b>"Probably" isn't a yes.</b> Maybes are noted next to the job, which stays open.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/img/f-handback.jpg" alt="Priya drops out, the group hears it, Arjun takes it"><br><b>Dropped jobs go back to the group.</b> A hand-back is announced with its deadline, and anyone can take it with one word: "dibs".</td>
-<td valign="top"><img src="docs/img/f-clock.jpg" alt="The day before, a warning about the cake, and Kabir takes it"><br><b>The clock does the nagging.</b> Private nudges 48 and 20 hours before a job is due, a group warning 36 hours before a job nobody has, one morning note while anything is unsorted.</td>
+<td valign="top"><img src="docs/img/f-handback.jpg" alt="Emma drops out, the group hears it, Tom takes it"><br><b>Dropped jobs go back to the group.</b> A hand-back is announced with its deadline, and anyone can take it with one word: "dibs".</td>
+<td valign="top"><img src="docs/img/f-clock.jpg" alt="The day before, a warning about the cake, and Sam takes it"><br><b>The clock does the nagging.</b> Private nudges 48 and 20 hours before a job is due, a group warning 36 hours before a job nobody has, one morning note while anything is unsorted.</td>
 </tr>
 </table>
 
@@ -76,7 +76,7 @@ Psychologists call it *diffusion of responsibility*: the more people who could d
 
 <p align="center"><img src="docs/img/how.jpg" alt="The model reads the chat. The code keeps the promises." width="100%"></p>
 
-The model's only job is reading messy chat ("I've got Nani", "Dev has the car, he can do it", "leave the cake to me") and calling one of six tools. **Every rule is plain code** in [`src/ledger.js`](src/ledger.js), and every message Claim Claws posts is written by that code, not by the model.
+The model's only job is reading messy chat ("I've got Grandma", "Ben has the car, he can do it", "leave the cake to me") and calling one of six tools. **Every rule is plain code** in [`src/ledger.js`](src/ledger.js), and every message Claim Claws posts is written by that code, not by the model.
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ Two agents, the same small free model (Google `gemini-3.1-flash-lite`), the same
 | Jobs someone had: wrongly reported as nobody's | **0 of 66** | 5 of 66 |
 | Every job right (who has it, or nobody) | 106 of 121 | **109 of 121** |
 | "I can *probably* do it" kept open | 0 of 11 | **10 of 11** |
-| "Dev can do it", Dev never answered, kept open | 6 of 10 | **9 of 10** |
+| "Ben can do it", Ben never answered, kept open | 6 of 10 | **9 of 10** |
 
 The gap is in the jobs that matter: ones everyone *thinks* are covered. Asked at the end, the model read every "probably" as a yes and missed 15 jobs nobody had; Claim Claws missed 6. It isn't free: Claim Claws wrongly called 5 owned jobs unowned (a false alarm in the group, which is cheaper than a missed pickup), and it occasionally misread a hand-back or a declined suggestion. One run, one model, made-up chats.
 
