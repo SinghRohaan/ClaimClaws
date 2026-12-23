@@ -1,11 +1,11 @@
 # One timing plan for the film, the captions and the soundtrack.
 import json, subprocess, re
-TIMES = {"s1": 8.5, "s2": 12, "s3": 9.5, "s4": 37, "s5": 8, "s6": 9, "s7": 8, "s8": 8.5}
+TIMES = {"s1": 8.5, "s2": 12, "s3": 9.5, "s4": 37, "s5": 8, "s6": 9, "s7": 9, "s8": 8.5}
 ORDER = list(TIMES)
 VO = [  # (clip, scene, seconds into scene)
   ("s1", "s1", .3), ("s1b", "s1", 5.3), ("s2", "s2", .4), ("s3", "s3", 1.0),
   ("s4a", "s4", 1.9), ("s4b", "s4", 6.0), ("s4c", "s4", 10.8), ("s4c2", "s4", 16.6), ("s4d", "s4", 20.0), ("s4e", "s4", 25.3), ("s4f", "s4", 30.6),
-  ("s5", "s5", .5), ("s6", "s6", .4), ("s8", "s8", .4),
+  ("s5", "s5", .5), ("s6", "s6", .4), ("s7", "s7", .3), ("s8", "s8", .4),
 ]
 def starts():
     out, acc = {}, 0

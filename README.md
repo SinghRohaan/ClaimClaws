@@ -13,6 +13,7 @@
   <img alt="OpenClaw plugin" src="https://img.shields.io/badge/OpenClaw-plugin-ff4b3e?style=flat-square">
   <img alt="Telegram" src="https://img.shields.io/badge/channel-Telegram-229ED9?style=flat-square">
   <img alt="Tests" src="https://img.shields.io/badge/rule%20tests-9%20passing-1f9d55?style=flat-square">
+  <img alt="Missed jobs" src="https://img.shields.io/badge/missed%20jobs-6%2F55%20vs%2015%2F55-ff7a45?style=flat-square">
   <img alt="Model" src="https://img.shields.io/badge/model-any%20%28free%20Gemini%20works%29-4b5563?style=flat-square">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-0d1117?style=flat-square">
 </p>
@@ -30,7 +31,7 @@
 </p>
 
 <p align="center">
-  ▶️ <a href="docs/claim-claws-demo.mp4"><b>Watch an unedited real run</b></a> &nbsp;·&nbsp; real OpenClaw gateway, real Gemini, made-up family
+  🎬 <a href="docs/claim-claws-launch.mp4"><b>Launch video</b></a> (100 s, with sound) &nbsp;·&nbsp; ▶️ <a href="docs/claim-claws-demo.mp4"><b>Unedited real run</b></a> &nbsp;·&nbsp; real OpenClaw gateway, real Gemini, made-up family
 </p>
 
 ## 😩 The problem
@@ -111,7 +112,15 @@ Two agents, the same small free model (Google `gemini-3.1-flash-lite`), the same
 - **Ask at the end** (the usual way): an assistant is shown the whole chat and asked who has each job. It is even given the list of jobs.
 - **Claim Claws**: reads the chat one message at a time, as it does in the group, with the same prompt, tools and rules as the plugin.
 
-> ⏳ **The full test is running.** First 8 of 24 chats: Claim Claws caught **18 of 20** jobs nobody had; asking an AI at the end caught **14 of 20**. The full table lands here when all 24 are done.
+| Same 24 chats, same free model | Ask at the end | **Claim Claws** |
+|---|---|---|
+| Jobs nobody had: **missed** (reported as covered) | 15 of 55 | **6 of 55** |
+| Jobs someone had: wrongly reported as nobody's | **0 of 66** | 5 of 66 |
+| Every job right (who has it, or nobody) | 106 of 121 | **109 of 121** |
+| "I can *probably* do it" kept open | 0 of 11 | **10 of 11** |
+| "Dev can do it", Dev never answered, kept open | 6 of 10 | **9 of 10** |
+
+The gap is in the jobs that matter: ones everyone *thinks* are covered. Asked at the end, the model read every "probably" as a yes and missed 15 jobs nobody had; Claim Claws missed 6. It isn't free: Claim Claws wrongly called 5 owned jobs unowned (a false alarm in the group, which is cheaper than a missed pickup), and it occasionally misread a hand-back or a declined suggestion. One run, one model, made-up chats.
 
 <details>
 <summary><b>How the test was built, and its limits</b></summary>

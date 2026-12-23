@@ -187,9 +187,9 @@
 <!-- 7. Numbers -->
 <section class="scene" id="s7">
   <div class="bgdots"></div>
-  <div style="position:absolute;top:120px;left:0;right:0" class="h2" id="numTitle">Jobs nobody had taken.<br>Who noticed?</div>
+  <div style="position:absolute;top:120px;left:0;right:0" class="h2" id="numTitle">Jobs nobody had taken.<br>Who missed them?</div>
   <div id="stats" style="position:absolute;top:430px;left:200px;right:200px;display:grid;grid-template-columns:1fr 1fr;gap:40px"></div>
-  <div id="numNote" style="position:absolute;bottom:110px;left:0;right:0;text-align:center;font-size:22px;color:var(--muted)">24 made-up holiday group chats · the same free Gemini model for both · full method on GitHub</div>
+  <div id="numNote" style="position:absolute;bottom:170px;left:0;right:0;text-align:center;font-size:22px;color:var(--muted)">24 made-up holiday group chats · the same free Gemini model for both · full method on GitHub</div>
 </section>
 
 <!-- 8. CTA -->
@@ -375,14 +375,14 @@ function s6(t) {
 // ---------- scene 7 ----------
 // window.NUMBERS = { total, plain, claws }: jobs nobody had, and how many of them each one flagged
 const NUM = window.NUMBERS || { total: 55, plain: 40, claws: null };
-$('stats').innerHTML = [['An AI reading the whole chat afterwards', NUM.plain, false], ['Claim Claws, reading along', NUM.claws, true]].map(([l, v, me], i) => `<div class="card stat" id="st${i}" style="padding:44px 48px;${me ? 'background:linear-gradient(135deg,#ff4b3e,#ff7a45);color:#fff;border:0' : ''}"><div style="font-size:26px;font-weight:600;${me ? '' : 'color:var(--soft)'}">${l}</div><div style="display:flex;align-items:baseline;gap:14px;margin-top:18px"><span class="big" style="font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:1">${v == null ? '…' : 0}</span><span style="font-size:44px;font-weight:700;opacity:.75">of ${NUM.total}</span></div><div style="font-size:24px;font-weight:600;margin-top:8px;${me ? 'opacity:.9' : 'color:var(--soft)'}">flagged as nobody's</div></div>`).join('');
+$('stats').innerHTML = [['An AI asked at the end', NUM.plain == null ? null : NUM.total - NUM.plain, false], ['Claim Claws, reading along', NUM.claws == null ? null : NUM.total - NUM.claws, true]].map(([l, v, me], i) => `<div class="card stat" id="st${i}" style="padding:44px 48px;${me ? 'background:linear-gradient(135deg,#ff4b3e,#ff7a45);color:#fff;border:0' : ''}"><div style="font-size:26px;font-weight:600;${me ? '' : 'color:var(--soft)'}">${l}</div><div style="display:flex;align-items:baseline;gap:14px;margin-top:18px"><span class="big" style="font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:1">${v == null ? '…' : 0}</span><span style="font-size:44px;font-weight:700;opacity:.75">of ${NUM.total}</span></div><div style="font-size:24px;font-weight:600;margin-top:8px;${me ? 'opacity:.9' : 'color:var(--soft)'}">missed</div></div>`).join('');
 function s7(t) {
   const k = p(t, .1, .9); set($('numTitle'), k, (1 - k) * 30);
-  [NUM.plain, NUM.claws].forEach((v, i) => {
-    const c = $(`st${i}`); pop(c, t, 1.0 + i * 1.6, .6);
-    if (v != null) c.querySelector('.big').textContent = Math.round(v * p(t, 1.3 + i * 1.6, 2.6 + i * 1.6));
+  [NUM.plain, NUM.claws].map(v => v == null ? null : NUM.total - v).forEach((v, i) => {
+    const c = $(`st${i}`); const at = [2.9, 6.1][i]; pop(c, t, at, .6);
+    if (v != null) c.querySelector('.big').textContent = Math.round(v * p(t, at + .3, at + 1.5, E.out));
   });
-  $('numNote').style.opacity = p(t, 3.5, 4.5);
+  $('numNote').style.opacity = p(t, 7.2, 8.0);
 }
 
 // ---------- scene 8 ----------

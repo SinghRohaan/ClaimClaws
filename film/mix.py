@@ -12,7 +12,7 @@ sfx += [('stamp', start['s2'] + at + 1.0, .55) for at in (1.2, 5.0, 7.9)]
 sfx += [('riser', start['s3'] - 2.6, .55)]
 sfx += [('whoosh', start[s], .45) for s in ('s4', 's5', 's6', 's7', 's8')]
 sfx += [('pop', s4 + t, .22) for t in G]
-sfx += [('chime', start['s7'] + 2.6, .35), ('chime', start['s7'] + 4.2, .45), ('chime', start['s8'] + .4, .5)]
+sfx += [('pop', start['s7'] + 2.9, .3), ('chime', start['s7'] + 6.1, .45), ('chime', start['s8'] + .4, .5)]
 inputs = []; parts = []
 def add(path):
     inputs.extend(['-i', path]); return len(inputs) // 2 - 1
